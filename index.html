@@ -402,6 +402,124 @@
       .navbar { padding: 0 1rem; }
       .schools-grid { grid-template-columns: 1fr; }
     }
+
+    /* ═══ الصفحة الرئيسية ═══ */
+    #homeView { max-width: 900px; margin: 0 auto; }
+    .home-hero {
+      background: linear-gradient(135deg, #1a5276 0%, #0d3b6e 100%);
+      color: white; border-radius: 18px; padding: 2.5rem 2rem;
+      margin-bottom: 1.5rem; display: flex; align-items: center;
+      gap: 2rem; flex-wrap: wrap;
+    }
+    .home-hero .hero-icon { font-size: 4rem; flex-shrink: 0; }
+    .home-hero h1 { font-size: 1.7rem; margin-bottom: .4rem; }
+    .home-hero p { opacity: .85; font-size: 1rem; line-height: 1.8; }
+    .hero-badge {
+      display: inline-block; background: rgba(255,255,255,.18);
+      border-radius: 20px; padding: .3rem .9rem; font-size: .85rem; margin-top: .6rem;
+    }
+    .vm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.2rem; }
+    @media (max-width:640px) { .vm-grid { grid-template-columns: 1fr; } }
+    .vm-card {
+      background: white; border-radius: 14px; padding: 1.5rem;
+      box-shadow: var(--shadow); border-top: 4px solid var(--primary);
+    }
+    .vm-card.mission { border-top-color: var(--accent); }
+    .vm-card h3 {
+      font-size: .95rem; color: var(--primary); margin-bottom: .8rem;
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .vm-card.mission h3 { color: var(--accent); }
+    .vm-card p { line-height: 1.8; font-size: .95rem; }
+    .values-row {
+      background: white; border-radius: 14px; padding: 1.5rem;
+      box-shadow: var(--shadow); margin-bottom: 1.2rem;
+    }
+    .values-row h3 { font-size: .95rem; color: #6c5ce7; margin-bottom: .8rem; display: flex; align-items: center; gap: .5rem; }
+    .values-tags { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .value-tag {
+      background: #f0eeff; color: #6c5ce7; border-radius: 20px;
+      padding: .4rem 1rem; font-size: .88rem; border: 1px solid #d4ccf7;
+    }
+    .quick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px,1fr)); gap: 1rem; }
+    .quick-card {
+      background: white; border-radius: 14px; padding: 1.4rem 1.2rem;
+      box-shadow: var(--shadow); text-align: center; cursor: pointer;
+      transition: transform .2s, box-shadow .2s; border: 2px solid transparent;
+    }
+    .quick-card:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,.12); border-color: var(--primary-light); }
+    .quick-card .qc-icon { font-size: 2.2rem; margin-bottom: .5rem; }
+    .quick-card h4 { font-size: .95rem; color: var(--primary); margin-bottom: .3rem; }
+    .quick-card p { font-size: .8rem; color: var(--text-muted); }
+
+    /* ═══ السيرة الذاتية ═══ */
+    #bioView { max-width: 860px; margin: 0 auto; }
+    .bio-hero {
+      background: linear-gradient(135deg, #1a5276 0%, #154360 100%);
+      color: white; border-radius: 18px; padding: 2rem;
+      display: flex; align-items: center; gap: 2rem; margin-bottom: 1.5rem; flex-wrap: wrap;
+    }
+    .bio-avatar {
+      width: 110px; height: 110px; border-radius: 50%;
+      background: rgba(255,255,255,.18); display: flex; align-items: center;
+      justify-content: center; font-size: 3.5rem; flex-shrink: 0;
+      border: 3px solid rgba(255,255,255,.35);
+    }
+    .bio-hero h2 { font-size: 1.5rem; margin-bottom: .3rem; }
+    .bio-hero .bio-title { opacity: .85; font-size: 1rem; }
+    .bio-hero .bio-org { opacity: .7; font-size: .88rem; margin-top: .25rem; }
+    .bio-stats-row { display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap; }
+    .bio-stat {
+      text-align: center; background: rgba(255,255,255,.12);
+      border-radius: 10px; padding: .6rem 1.2rem;
+    }
+    .bio-stat .num { font-size: 1.6rem; font-weight: 700; display: block; }
+    .bio-stat .lbl { font-size: .75rem; opacity: .8; }
+    .bio-section {
+      background: white; border-radius: 14px; padding: 1.5rem;
+      box-shadow: var(--shadow); margin-bottom: 1rem;
+    }
+    .bio-section h3 {
+      font-size: .95rem; color: var(--primary); margin-bottom: 1rem;
+      padding-bottom: .5rem; border-bottom: 2px solid var(--border);
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .bio-timeline { list-style: none; }
+    .bio-timeline li {
+      display: flex; gap: 1rem; padding: .7rem 0;
+      border-bottom: 1px solid var(--border); align-items: flex-start;
+    }
+    .bio-timeline li:last-child { border-bottom: none; }
+    .bio-tl-year {
+      background: var(--primary); color: white; border-radius: 7px;
+      padding: .2rem .6rem; font-size: .78rem; white-space: nowrap; flex-shrink: 0;
+    }
+    .bio-skills-grid { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .skill-pill {
+      background: #eef5fe; border: 1px solid #c5d9f7; color: var(--primary);
+      border-radius: 20px; padding: .4rem .9rem; font-size: .88rem;
+    }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+    @media (max-width:500px) { .contact-grid { grid-template-columns: 1fr; } }
+    .contact-item {
+      display: flex; align-items: center; gap: .7rem; padding: .8rem;
+      background: #f8fafd; border-radius: 10px; font-size: .9rem;
+    }
+    .contact-item .ci-icon { font-size: 1.3rem; }
+
+    /* ═══ شريط الصفحات العلوي ═══ */
+    .top-pages-nav {
+      background: white; border-bottom: 1px solid var(--border);
+      display: flex; gap: .2rem; padding: .4rem 1rem; overflow-x: auto;
+    }
+    .tpn-btn {
+      background: none; border: none; padding: .45rem .9rem; border-radius: 7px;
+      cursor: pointer; font-size: .85rem; color: var(--text-muted); white-space: nowrap;
+      font-family: inherit;
+    }
+    .tpn-btn:hover { background: #f0f4fa; color: var(--primary); }
+    .tpn-btn.active { background: var(--primary); color: white; }
+
   </style>
 </head>
 <body>
@@ -435,13 +553,156 @@
       </div>
     </nav>
 
+    <!-- شريط التنقل بين الصفحات -->
+    <div class="top-pages-nav" id="topPagesNav">
+      <button class="tpn-btn active" id="navHome" onclick="showHomeView()">🏠 الرئيسية</button>
+      <button class="tpn-btn" id="navBio" onclick="showBioView()">👤 السيرة الذاتية</button>
+      <button class="tpn-btn" id="navSchools" onclick="showAdminView()">🏫 المدارس</button>
+    </div>
+
     <!-- المحتوى -->
-    <main class="content">
+    <main>
+
+      <!-- ═══ الرئيسية ═══ -->
+      <div id="homeView" class="content">
+        <div style="max-width:900px;margin:0 auto;">
+          <div class="home-hero">
+            <div class="hero-icon">🎯</div>
+            <div>
+              <h1>بصمة في الدعم الإشرافي</h1>
+              <p>منصة إشرافية متكاملة لدعم التميز المدرسي وتطوير الأداء التعليمي</p>
+              <span class="hero-badge">الإدارة العامة للتعليم بمكة المكرمة</span>
+            </div>
+          </div>
+
+          <div class="vm-grid">
+            <div class="vm-card">
+              <h3>🌟 الرؤية المهنية</h3>
+              <p>بناء مجتمع تعليمي متميز يُحقق نقلة نوعية في جودة التعليم، من خلال إشراف تربوي فاعل يُمكِّن المعلمين ويُنمّي إمكاناتهم، ويرتقي بمستوى التحصيل الأكاديمي لدى الطلاب.</p>
+            </div>
+            <div class="vm-card mission">
+              <h3>🚀 الرسالة المهنية</h3>
+              <p>تقديم دعم إشرافي تطويري متكامل يعتمد على البيانات والأدلة، يرتكز على بناء شراكات حقيقية مع المعلمين والقيادات المدرسية، لتحقيق مدارس متعلِّمة ومعلمين متميزين.</p>
+            </div>
+          </div>
+
+          <div class="values-row">
+            <h3>💎 القيم المهنية</h3>
+            <div class="values-tags">
+              <span class="value-tag">التميز والإتقان</span>
+              <span class="value-tag">الشراكة والتعاون</span>
+              <span class="value-tag">التطوير المستمر</span>
+              <span class="value-tag">الأثر الإيجابي</span>
+              <span class="value-tag">الابتكار والإبداع</span>
+              <span class="value-tag">المسؤولية والأمانة</span>
+              <span class="value-tag">الاحترافية</span>
+            </div>
+          </div>
+
+          <div class="quick-grid">
+            <div class="quick-card" onclick="showAdminView()">
+              <div class="qc-icon">🏫</div>
+              <h4>مدارسي</h4>
+              <p>متابعة المدارس المُشرف عليها</p>
+            </div>
+            <div class="quick-card" onclick="showBioView()">
+              <div class="qc-icon">👤</div>
+              <h4>السيرة الذاتية</h4>
+              <p>ملف عبدالله الشمراني المهني</p>
+            </div>
+            <div class="quick-card">
+              <div class="qc-icon">📊</div>
+              <h4>التقارير الأسبوعية</h4>
+              <p>متابعة التقارير الدورية</p>
+            </div>
+            <div class="quick-card">
+              <div class="qc-icon">📋</div>
+              <h4>الزيارات الإشرافية</h4>
+              <p>توثيق وتحليل الزيارات</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ السيرة الذاتية ═══ -->
+      <div id="bioView" class="content" hidden>
+        <div class="bio-hero">
+          <div class="bio-avatar">👨‍💼</div>
+          <div>
+            <h2>عبدالله بن محمد الشمراني</h2>
+            <div class="bio-title">مشرف تربوي — التعليم العام</div>
+            <div class="bio-org">الإدارة العامة للتعليم بمكة المكرمة</div>
+            <div class="bio-stats-row">
+              <div class="bio-stat"><span class="num">23</span><span class="lbl">عاماً في التعليم</span></div>
+              <div class="bio-stat"><span class="num">3</span><span class="lbl">مدارس مُشرف عليها</span></div>
+              <div class="bio-stat"><span class="num">مكة</span><span class="lbl">المكرمة</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bio-section">
+          <h3>🎓 المؤهلات العلمية</h3>
+          <ul class="bio-timeline">
+            <li><span class="bio-tl-year">ماجستير</span><span>الإدارة التربوية — جامعة أم القرى</span></li>
+            <li><span class="bio-tl-year">بكالوريوس</span><span>التربية وعلم النفس — جامعة أم القرى</span></li>
+          </ul>
+        </div>
+
+        <div class="bio-section">
+          <h3>💼 المسيرة المهنية</h3>
+          <ul class="bio-timeline">
+            <li><span class="bio-tl-year">2016 — الآن</span><span>مشرف تربوي — الإدارة العامة للتعليم بمكة المكرمة</span></li>
+            <li><span class="bio-tl-year">2010 — 2016</span><span>رئيس قسم — مدرسة ثانوية بمكة المكرمة</span></li>
+            <li><span class="bio-tl-year">2003 — 2010</span><span>معلم رياضيات — مدارس التعليم العام بمكة المكرمة</span></li>
+          </ul>
+        </div>
+
+        <div class="bio-section">
+          <h3>🏫 المدارس المُشرف عليها حالياً</h3>
+          <ul class="bio-timeline">
+            <li><span class="bio-tl-year">26228</span><span>مدرسة محمد بن سعود الابتدائية</span></li>
+            <li><span class="bio-tl-year">26318</span><span>مدرسة المسور الابتدائية</span></li>
+            <li><span class="bio-tl-year">26716</span><span>مدرسة ابن عقيل الابتدائية</span></li>
+          </ul>
+        </div>
+
+        <div class="bio-section">
+          <h3>🛠️ المهارات والكفاءات</h3>
+          <div class="bio-skills-grid">
+            <span class="skill-pill">الإشراف التربوي التطويري</span>
+            <span class="skill-pill">تحليل بيانات التعليم</span>
+            <span class="skill-pill">خطط التحسين المدرسي</span>
+            <span class="skill-pill">التقنية التعليمية</span>
+            <span class="skill-pill">برمجة تطبيقات تعليمية</span>
+            <span class="skill-pill">تصميم المواد التدريبية</span>
+            <span class="skill-pill">قيادة ورش العمل</span>
+            <span class="skill-pill">البحث الإجرائي</span>
+            <span class="skill-pill">مهارات التواصل</span>
+          </div>
+        </div>
+
+        <div class="bio-section">
+          <h3>🏆 الإنجازات والمبادرات</h3>
+          <ul class="bio-timeline">
+            <li><span class="bio-tl-year">2024</span><span>تطوير منصة «بصمة» الإشرافية الرقمية لدعم التميز المدرسي</span></li>
+            <li><span class="bio-tl-year">2023</span><span>مبادرة «منافسون» للاختبارات المركزية في المرحلة الابتدائية</span></li>
+            <li><span class="bio-tl-year">2022</span><span>تطوير برامج تدريبية لتعزيز كفاءات المعلمين في التقنية التعليمية</span></li>
+          </ul>
+        </div>
+
+        <div class="bio-section">
+          <h3>📞 التواصل</h3>
+          <div class="contact-grid">
+            <div class="contact-item"><span class="ci-icon">📍</span> شرائع المجاهدين، مكة المكرمة</div>
+            <div class="contact-item"><span class="ci-icon">🏛️</span> الإدارة العامة للتعليم بمكة المكرمة</div>
+          </div>
+        </div>
+      </div>
 
       <!-- ═══════════════════════════
            لوحة المشرف
       ═══════════════════════════ -->
-      <div id="adminView" hidden>
+      <div id="adminView" hidden class="content">
         <div class="page-header" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;">
           <div>
             <h1>المدارس المُشرَف عليها</h1>
@@ -661,8 +922,10 @@
 
       if (SESSION.role === 'admin') {
         document.getElementById('adminBadge').hidden = false;
-        showAdminView();
+        document.getElementById('topPagesNav').hidden = false;
+        showHomeView();
       } else if (SESSION.role === 'school') {
+        document.getElementById('topPagesNav').hidden = true;
         openSchool(SESSION.schoolId);
       }
     });
@@ -670,10 +933,42 @@
     // ═══════════════════════════════════════════════════════
     //  دوال المشرف: قائمة المدارس
     // ═══════════════════════════════════════════════════════
+    /* ═══ تنقل بين الصفحات الرئيسية ═══ */
+    function setActiveNav(id) {
+      ['navHome','navBio','navSchools'].forEach(n => {
+        document.getElementById(n).classList.remove('active');
+      });
+      document.getElementById(id).classList.add('active');
+    }
+
+    function showHomeView() {
+      document.getElementById('homeView').hidden = false;
+      document.getElementById('bioView').hidden = true;
+      document.getElementById('adminView').hidden = true;
+      document.getElementById('schoolView').hidden = true;
+      document.getElementById('backBtn').hidden = true;
+      document.getElementById('topPagesNav').hidden = false;
+      setActiveNav('navHome');
+    }
+
+    function showBioView() {
+      document.getElementById('homeView').hidden = true;
+      document.getElementById('bioView').hidden = false;
+      document.getElementById('adminView').hidden = true;
+      document.getElementById('schoolView').hidden = true;
+      document.getElementById('backBtn').hidden = true;
+      document.getElementById('topPagesNav').hidden = false;
+      setActiveNav('navBio');
+    }
+
     function showAdminView() {
+      document.getElementById('homeView').hidden = true;
+      document.getElementById('bioView').hidden = true;
       document.getElementById('adminView').hidden = false;
       document.getElementById('schoolView').hidden = true;
       document.getElementById('backBtn').hidden = true;
+      document.getElementById('topPagesNav').hidden = false;
+      setActiveNav('navSchools');
       currentSchool = null;
       loadSchools();
     }
@@ -739,8 +1034,11 @@
     //  فتح سجل المدرسة
     // ═══════════════════════════════════════════════════════
     async function openSchool(schoolId) {
+      document.getElementById('homeView').hidden = true;
+      document.getElementById('bioView').hidden = true;
       document.getElementById('adminView').hidden = true;
       document.getElementById('schoolView').hidden = false;
+      document.getElementById('topPagesNav').hidden = true;
       if (SESSION.role === 'admin') document.getElementById('backBtn').hidden = false;
 
       try {
