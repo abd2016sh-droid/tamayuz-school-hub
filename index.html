@@ -4,619 +4,636 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>بصمة – دعم التميز المدرسي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
   <style>
     /* ══════════════════════════════════════════
-       متغيرات اللون وإعدادات عامة
-    ══════════════════════════════════════════ */
+       بصمة – نظام التصميم (كحلي + ذهبي + كريمي)
+       ══════════════════════════════════════════ */
     :root {
-      --primary: #1a5276;
-      --primary-light: #2980b9;
-      --accent: #e67e22;
-      --accent-light: #f39c12;
-      --success: #27ae60;
-      --danger: #e74c3c;
-      --bg: #f5f8fc;
-      --card-bg: #ffffff;
-      --text: #2c3e50;
-      --text-muted: #7f8c8d;
-      --border: #dde2ea;
-      --shadow: 0 2px 12px rgba(0,0,0,.08);
+      --navy: #102744;
+      --navy-2: #1d4572;
+      --navy-3: #2a5d93;
+      --gold: #d4ac60;
+      --gold-2: #f3cd7b;
+      --gold-deep: #a37a1c;
+      --gold-ink: #7d5a0b;
+      --cream: #fbf7ec;
+      --cream-2: #f5edd6;
+      --paper: #fffdf8;
+      --line: #ede2c3;
+      --line-2: #e2d3a8;
+      --tile: #fdeeb6;
+      --tile-shadow: #e6cc80;
+      --lip: #f8ecc8;
+      --text: #142a46;
+      --body: #34475f;
+      --muted: #607086;
+      --danger: #b4312a;
+      --success: #1f7a55;
+
+      /* أسماء قديمة يستخدمها كود JS */
+      --primary: var(--navy);
+      --primary-light: var(--navy-2);
+      --accent: var(--gold-deep);
+      --text-muted: var(--muted);
+      --border: var(--line);
+
+      --radius: 20px;
+      --shadow: 0 6px 18px rgba(16, 39, 68, .06);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: var(--bg);
+      font-family: 'Tajawal', Tahoma, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
       color: var(--text);
+      background:
+        radial-gradient(circle at 100% 0, #fff4d6 0, transparent 38%),
+        radial-gradient(circle at 0 100%, #f4ead0 0, transparent 35%),
+        var(--cream);
       min-height: 100vh;
     }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
-    /* ══════════════════════════════════════════
-       شاشة الوصول (Access Overlay)
-    ══════════════════════════════════════════ */
+    .ic {
+      width: 1em; height: 1em; flex: none;
+      fill: none; stroke: currentColor; stroke-width: 1.7;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* ═══ مربعات الأيقونات ═══ */
+    .tile {
+      display: grid; place-items: center; flex: none;
+      width: 54px; height: 54px; border-radius: 16px;
+      background: var(--tile); color: var(--gold-ink);
+      font-size: 1.65rem;
+      box-shadow: 0 4px 0 var(--tile-shadow), inset 0 1px 0 rgba(255,255,255,.7);
+    }
+    .tile.lg { width: 68px; height: 68px; border-radius: 19px; font-size: 2.05rem; box-shadow: 0 5px 0 var(--tile-shadow), inset 0 1px 0 rgba(255,255,255,.7); }
+    .tile.sm { width: 40px; height: 40px; border-radius: 12px; font-size: 1.25rem; box-shadow: 0 3px 0 var(--tile-shadow); }
+    .tile.navy { background: linear-gradient(155deg, #315b89, #0f2340); color: var(--gold-2); box-shadow: 0 4px 0 #081627, inset 0 1px 0 rgba(255,255,255,.15); }
+    .tile.gold { background: var(--gold-2); color: var(--navy); box-shadow: 0 4px 0 var(--gold-deep), inset 0 1px 0 rgba(255,255,255,.6); }
+
+    /* ═══ شاشة الدخول ═══ */
     #cloudAccess {
-      position: fixed;
-      inset: 0;
-      background: linear-gradient(135deg, var(--primary) 0%, #0d3b6e 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 9999;
+      position: fixed; inset: 0; z-index: 200;
+      display: grid; place-items: center; padding: 24px;
+      background:
+        radial-gradient(ellipse at 15% 15%, #2a5d93, transparent 60%),
+        radial-gradient(ellipse at 95% 105%, rgba(212,172,96,.28), transparent 45%),
+        var(--navy);
     }
-    #cloudAccess[hidden] { display: none; }
-
     .access-box {
-      background: white;
-      border-radius: 16px;
-      padding: 2.5rem 2rem;
-      width: min(400px, 92vw);
-      box-shadow: 0 20px 60px rgba(0,0,0,.3);
+      width: min(420px, 100%);
+      background: var(--paper);
+      border-radius: 24px;
+      border-top: 5px solid var(--gold);
+      padding: 36px 30px 30px;
       text-align: center;
+      box-shadow: 0 30px 70px rgba(0,0,0,.35);
     }
-    .access-box .logo {
-      font-size: 2.5rem;
-      margin-bottom: .5rem;
+    .access-box::before {
+      content: 'ب';
+      display: grid; place-items: center;
+      width: 66px; height: 66px; margin: 0 auto 16px;
+      border-radius: 19px;
+      background: linear-gradient(155deg, #315b89, #0f2340);
+      color: var(--gold-2); font-size: 1.9rem; font-weight: 800;
+      box-shadow: 0 5px 0 #081627;
     }
-    .access-box h2 {
-      font-size: 1.3rem;
-      color: var(--primary);
-      margin-bottom: .4rem;
+    .access-box .logo { display: none; }
+    .access-box h2 { font-size: 1.45rem; font-weight: 800; margin-bottom: 4px; }
+    .access-box .hint { color: var(--muted); font-size: .95rem; margin-bottom: 20px; }
+    .access-box input {
+      width: 100%; height: 52px; padding: 0 14px;
+      border: 1.5px solid var(--line-2); border-radius: 13px; background: #fff;
+      text-align: center; font-size: 1.05rem; letter-spacing: .06em;
     }
-    .access-box .hint {
-      font-size: .9rem;
-      color: var(--text-muted);
-      margin-bottom: 1.2rem;
-    }
-    .access-box input[type="password"],
-    .access-box input[type="text"] {
-      width: 100%;
-      padding: .75rem 1rem;
-      border: 2px solid var(--border);
-      border-radius: 8px;
-      font-size: 1rem;
-      outline: none;
-      transition: border-color .2s;
-      direction: ltr;
-    }
-    .access-box input:focus { border-color: var(--primary-light); }
-    .access-box .error {
-      color: var(--danger);
-      font-size: .85rem;
-      margin-top: .5rem;
-      padding: .4rem .8rem;
-      background: #fdf2f2;
-      border-radius: 6px;
-    }
+    .access-box input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px rgba(212,172,96,.2); }
     .access-box button.primary {
-      width: 100%;
-      margin-top: .75rem;
-      padding: .85rem;
-      background: var(--primary);
-      color: white;
-      border: none;
-      border-radius: 8px;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: background .2s;
+      height: 52px; border: 0; border-radius: 13px; cursor: pointer;
+      background: var(--gold-2); color: var(--navy); font-weight: 800; font-size: 1.02rem;
+      box-shadow: 0 4px 0 var(--gold-deep); transition: transform .12s, background .15s;
     }
-    .access-box button.primary:hover { background: var(--primary-light); }
-    .access-box button.primary:disabled { opacity: .6; cursor: default; }
+    .access-box button.primary:hover { background: #ffdb94; }
+    .access-box button.primary:active { transform: translateY(2px); }
+    .access-box .error { color: var(--danger); font-size: .9rem; margin-top: 10px; }
 
-    /* ══════════════════════════════════════════
-       هيكل التطبيق الرئيسي
-    ══════════════════════════════════════════ */
+    /* ═══ هيكل التطبيق ═══ */
     #app { display: none; min-height: 100vh; flex-direction: column; }
     #app.active { display: flex; }
+    main { flex: 1; }
+    .content { width: min(1140px, calc(100% - 32px)); margin: 0 auto; padding: 30px 0 60px; }
 
-    /* شريط التنقل العلوي */
+    /* ═══ الرأس ═══ */
     .navbar {
-      background: var(--primary);
-      color: white;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 1.5rem;
-      height: 56px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 8px rgba(0,0,0,.2);
+      position: sticky; top: 0; z-index: 60;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 12px clamp(16px, 4vw, 40px);
+      background: radial-gradient(ellipse at 88% 0, #24558a, transparent 62%), var(--navy);
+      color: #fff;
+      border-bottom: 4px solid var(--gold);
+      box-shadow: 0 6px 20px rgba(16,39,68,.18);
     }
-    .navbar .brand {
-      font-size: 1.1rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: .5rem;
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand .mark {
+      display: grid; place-items: center; flex: none;
+      width: 46px; height: 46px; border-radius: 14px;
+      background: linear-gradient(155deg, #315b89, #0d203a);
+      color: var(--gold-2); font-size: 1.3rem; font-weight: 800;
+      box-shadow: 0 4px 0 #081627, inset 0 1px 0 rgba(255,255,255,.16);
     }
-    .navbar .nav-actions { display: flex; gap: .5rem; align-items: center; }
-    .navbar button {
-      background: rgba(255,255,255,.15);
-      color: white;
-      border: 1px solid rgba(255,255,255,.25);
-      border-radius: 6px;
-      padding: .3rem .75rem;
-      font-size: .85rem;
-      cursor: pointer;
-      transition: background .2s;
-    }
-    .navbar button:hover { background: rgba(255,255,255,.25); }
+    .brand .brand-text { display: flex; flex-direction: column; line-height: 1.35; min-width: 0; }
+    .brand strong { font-size: 1.08rem; font-weight: 800; white-space: nowrap; }
+    .brand small { font-size: .76rem; color: #c3d3e8; }
     #adminBadge {
-      background: var(--accent);
-      padding: .2rem .6rem;
-      border-radius: 20px;
-      font-size: .75rem;
+      background: var(--gold-2); color: var(--navy);
+      font-size: .72rem; font-weight: 800;
+      padding: 2px 11px; border-radius: 999px; flex: none;
     }
+    .nav-actions { display: flex; gap: 8px; flex: none; }
+    .nav-actions button {
+      display: inline-flex; align-items: center; gap: 7px;
+      height: 40px; padding: 0 15px; border-radius: 11px; cursor: pointer;
+      border: 1px solid rgba(255,255,255,.26); background: rgba(255,255,255,.06);
+      color: #fff; font-weight: 700; font-size: .9rem; transition: background .15s;
+    }
+    .nav-actions button:hover { background: rgba(255,255,255,.15); }
+    .nav-actions button .ic { font-size: 1.1rem; }
 
-    /* المحتوى الرئيسي */
-    .content { flex: 1; padding: 1.5rem; max-width: 1200px; margin: 0 auto; width: 100%; }
-
-    /* بطاقات المدارس */
-    .schools-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.25rem;
-      margin-top: 1rem;
-    }
-    .school-card {
-      background: var(--card-bg);
-      border-radius: 12px;
-      padding: 1.25rem;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--border);
-      cursor: pointer;
-      transition: transform .2s, box-shadow .2s;
-      position: relative;
-    }
-    .school-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.12); }
-    .school-card h3 { font-size: 1rem; color: var(--primary); margin-bottom: .4rem; }
-    .school-card .meta { font-size: .82rem; color: var(--text-muted); line-height: 1.6; }
-    .school-card .open-btn {
-      margin-top: .75rem;
-      display: inline-block;
-      padding: .4rem 1rem;
-      background: var(--primary);
-      color: white;
-      border-radius: 6px;
-      font-size: .85rem;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-    }
-    .school-card .open-btn:hover { background: var(--primary-light); }
-
-    /* حالة الصفحة */
-    .page-header { margin-bottom: 1.25rem; }
-    .page-header h1 { font-size: 1.4rem; color: var(--primary); }
-    .page-header p { color: var(--text-muted); font-size: .9rem; margin-top: .25rem; }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: .4rem;
-      padding: .5rem 1.1rem;
-      border-radius: 7px;
-      border: none;
-      font-size: .9rem;
-      cursor: pointer;
-      transition: opacity .2s;
-    }
-    .btn:hover { opacity: .85; }
-    .btn-primary { background: var(--primary); color: white; }
-    .btn-success { background: var(--success); color: white; }
-    .btn-danger  { background: var(--danger);  color: white; }
-    .btn-secondary { background: #ecf0f1; color: var(--text); }
-
-    /* نموذج إنشاء مدرسة */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,.5);
-      z-index: 500;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .modal-backdrop[hidden] { display: none; }
-    .modal {
-      background: white;
-      border-radius: 14px;
-      padding: 2rem;
-      width: min(520px, 95vw);
-      max-height: 90vh;
-      overflow-y: auto;
-      box-shadow: 0 20px 60px rgba(0,0,0,.3);
-    }
-    .modal h2 { font-size: 1.2rem; margin-bottom: 1.2rem; color: var(--primary); }
-    .form-row { margin-bottom: 1rem; }
-    .form-row label { display: block; font-size: .85rem; color: var(--text-muted); margin-bottom: .3rem; }
-    .form-row input, .form-row select {
-      width: 100%;
-      padding: .6rem .9rem;
-      border: 1.5px solid var(--border);
-      border-radius: 7px;
-      font-size: .95rem;
-      outline: none;
-    }
-    .form-row input:focus, .form-row select:focus { border-color: var(--primary-light); }
-    .form-actions { display: flex; gap: .75rem; justify-content: flex-end; margin-top: 1.2rem; }
-
-    /* لوحة المدرسة */
-    #schoolView[hidden] { display: none; }
-
-    .school-header {
-      background: white;
-      border-radius: 12px;
-      padding: 1.25rem;
-      box-shadow: var(--shadow);
-      margin-bottom: 1.25rem;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-    .school-header .school-name { font-size: 1.3rem; color: var(--primary); font-weight: 700; }
-    .school-header .school-meta { font-size: .85rem; color: var(--text-muted); }
-
-    .tabs {
-      display: flex;
-      gap: .5rem;
-      margin-bottom: 1.25rem;
-      flex-wrap: wrap;
-    }
-    .tab-btn {
-      padding: .5rem 1.1rem;
-      border: 1.5px solid var(--border);
-      border-radius: 7px;
-      background: white;
-      color: var(--text);
-      font-size: .88rem;
-      cursor: pointer;
-      transition: all .2s;
-    }
-    .tab-btn.active {
-      background: var(--primary);
-      color: white;
-      border-color: var(--primary);
-    }
-    .tab-btn:hover:not(.active) { border-color: var(--primary-light); color: var(--primary-light); }
-
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-
-    /* ═══ شبكة بطاقات أقسام المدرسة ═══ */
-    .sections-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 1.3rem;
-      margin: 1.5rem 0;
-    }
-    .section-card {
-      background: white;
-      border: 2px solid transparent;
-      border-radius: 18px;
-      padding: 2rem 1.5rem;
-      text-align: center;
-      cursor: pointer;
-      transition: all .25s;
-      position: relative;
-      overflow: hidden;
-    }
-    .section-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: var(--card-bg, #f9fafb);
-      opacity: .6;
-      z-index: 0;
-    }
-    .section-card > * { position: relative; z-index: 1; }
-    .section-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 10px 25px rgba(0,0,0,.08);
-      border-color: var(--card-color, var(--primary));
-    }
-    .section-card .sc-icon {
-      width: 60px;
-      height: 60px;
-      border-radius: 14px;
-      background: var(--card-color, var(--primary));
-      color: white;
-      font-size: 1.7rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 1rem;
-      box-shadow: 0 4px 12px rgba(0,0,0,.1);
-    }
-    .section-card h3 {
-      color: var(--card-color, var(--primary));
-      font-size: 1.1rem;
-      margin-bottom: .5rem;
-      font-weight: 700;
-    }
-    .section-card .sc-sub {
-      font-size: .78rem;
-      color: var(--text-muted);
-      margin-bottom: 1rem;
-      line-height: 1.5;
-    }
-    .section-card .sc-link {
-      font-size: .82rem;
-      color: var(--card-color, var(--primary));
-      font-weight: 600;
-    }
-
-    /* ألوان البطاقات */
-    .sc-blue   { --card-color: #2563eb; --card-bg: #dbeafe; }
-    .sc-amber  { --card-color: #d97706; --card-bg: #fef3c7; }
-    .sc-green  { --card-color: #059669; --card-bg: #d1fae5; }
-    .sc-purple { --card-color: #7c3aed; --card-bg: #ede9fe; }
-    .sc-pink   { --card-color: #db2777; --card-bg: #fce7f3; }
-    .sc-teal   { --card-color: #0891b2; --card-bg: #cffafe; }
-    .sc-rose   { --card-color: #e11d48; --card-bg: #ffe4e6; }
-
-    /* زر الرجوع لشبكة الأقسام */
-    .back-to-sections {
-      display: inline-flex;
-      align-items: center;
-      gap: .4rem;
-      padding: .5rem 1rem;
-      background: #f1f5f9;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: .85rem;
-      cursor: pointer;
-      margin-bottom: 1.2rem;
-      transition: all .2s;
-    }
-    .back-to-sections:hover { background: var(--primary); color: white; border-color: var(--primary); }
-
-    /* مؤشر التحميل */
-    .loading {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 3rem;
-      color: var(--text-muted);
-      font-size: .95rem;
-      gap: .6rem;
-    }
-    .spinner {
-      width: 20px; height: 20px;
-      border: 2px solid var(--border);
-      border-top-color: var(--primary);
-      border-radius: 50%;
-      animation: spin .7s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* جدول عام */
-    .data-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: .88rem;
-      background: white;
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-    .data-table th {
-      background: var(--primary);
-      color: white;
-      padding: .75rem 1rem;
-      text-align: right;
-      font-weight: 600;
-    }
-    .data-table td { padding: .65rem 1rem; border-bottom: 1px solid var(--border); }
-    .data-table tr:last-child td { border-bottom: none; }
-    .data-table tr:hover td { background: #f8fafd; }
-
-    /* بطاقة زيارة / تقرير */
-    .report-card {
-      background: white;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      padding: 1.1rem;
-      margin-bottom: .9rem;
-      box-shadow: var(--shadow);
-      position: relative;
-    }
-    .report-card h4 { font-size: .95rem; color: var(--primary); margin-bottom: .35rem; }
-    .report-card .date { font-size: .8rem; color: var(--text-muted); }
-    .report-card .actions { position: absolute; top: .8rem; left: .8rem; display: flex; gap: .4rem; }
-    .report-card .actions button {
-      padding: .25rem .6rem;
-      border-radius: 5px;
-      border: none;
-      font-size: .78rem;
-      cursor: pointer;
-    }
-    .report-card .actions .btn-edit { background: var(--primary-light); color: white; }
-    .report-card .actions .btn-del { background: var(--danger); color: white; }
-
-    /* حقل فارغ */
-    .empty-state {
-      text-align: center;
-      padding: 3rem 1rem;
-      color: var(--text-muted);
-    }
-    .empty-state .icon { font-size: 2.5rem; margin-bottom: .5rem; }
-
-    /* قسم الحقول الـ14 المشتركة */
-    .shared-fields-section {
-      background: #eaf3fb;
-      border: 1.5px solid #aed6f1;
-      border-radius: 10px;
-      padding: 1.1rem;
-      margin-bottom: 1.25rem;
-    }
-    .shared-fields-section .section-title {
-      font-size: .9rem;
-      color: var(--primary);
-      font-weight: 600;
-      margin-bottom: .9rem;
-      display: flex;
-      align-items: center;
-      gap: .4rem;
-    }
-    .fields-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: .75rem;
-    }
-
-    /* مؤشر الحفظ */
-    #saveIndicator {
-      position: fixed;
-      bottom: 1.2rem;
-      left: 1.2rem;
-      background: var(--success);
-      color: white;
-      padding: .5rem 1.1rem;
-      border-radius: 20px;
-      font-size: .85rem;
-      opacity: 0;
-      transition: opacity .3s;
-      z-index: 200;
-    }
-    #saveIndicator.visible { opacity: 1; }
-
-    /* Responsive */
-    @media (max-width: 600px) {
-      .content { padding: 1rem; }
-      .navbar { padding: 0 1rem; }
-      .schools-grid { grid-template-columns: 1fr; }
-    }
-
-    /* ═══ الصفحة الرئيسية ═══ */
-    #homeView { max-width: 900px; margin: 0 auto; }
-    .home-hero {
-      background: linear-gradient(135deg, #1a5276 0%, #0d3b6e 100%);
-      color: white; border-radius: 18px; padding: 2.5rem 2rem;
-      margin-bottom: 1.5rem; display: flex; align-items: center;
-      gap: 2rem; flex-wrap: wrap;
-    }
-    .home-hero .hero-icon { font-size: 4rem; flex-shrink: 0; }
-    .home-hero h1 { font-size: 1.7rem; margin-bottom: .4rem; }
-    .home-hero p { opacity: .85; font-size: 1rem; line-height: 1.8; }
-    .hero-badge {
-      display: inline-block; background: rgba(255,255,255,.18);
-      border-radius: 20px; padding: .3rem .9rem; font-size: .85rem; margin-top: .6rem;
-    }
-    .vm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.2rem; }
-    @media (max-width:640px) { .vm-grid { grid-template-columns: 1fr; } }
-    .vm-card {
-      background: white; border-radius: 14px; padding: 1.5rem;
-      box-shadow: var(--shadow); border-top: 4px solid var(--primary);
-    }
-    .vm-card.mission { border-top-color: var(--accent); }
-    .vm-card h3 {
-      font-size: .95rem; color: var(--primary); margin-bottom: .8rem;
-      display: flex; align-items: center; gap: .5rem;
-    }
-    .vm-card.mission h3 { color: var(--accent); }
-    .vm-card p { line-height: 1.8; font-size: .95rem; }
-    .values-row {
-      background: white; border-radius: 14px; padding: 1.5rem;
-      box-shadow: var(--shadow); margin-bottom: 1.2rem;
-    }
-    .values-row h3 { font-size: .95rem; color: #6c5ce7; margin-bottom: .8rem; display: flex; align-items: center; gap: .5rem; }
-    .values-tags { display: flex; flex-wrap: wrap; gap: .5rem; }
-    .value-tag {
-      background: #f0eeff; color: #6c5ce7; border-radius: 20px;
-      padding: .4rem 1rem; font-size: .88rem; border: 1px solid #d4ccf7;
-    }
-    .quick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px,1fr)); gap: 1rem; }
-    .quick-card {
-      background: white; border-radius: 14px; padding: 1.4rem 1.2rem;
-      box-shadow: var(--shadow); text-align: center; cursor: pointer;
-      transition: transform .2s, box-shadow .2s; border: 2px solid transparent;
-    }
-    .quick-card:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,.12); border-color: var(--primary-light); }
-    .quick-card .qc-icon { font-size: 2.2rem; margin-bottom: .5rem; }
-    .quick-card h4 { font-size: .95rem; color: var(--primary); margin-bottom: .3rem; }
-    .quick-card p { font-size: .8rem; color: var(--text-muted); }
-
-    /* ═══ السيرة الذاتية ═══ */
-    #bioView { max-width: 860px; margin: 0 auto; }
-    .bio-hero {
-      background: linear-gradient(135deg, #1a5276 0%, #154360 100%);
-      color: white; border-radius: 18px; padding: 2rem;
-      display: flex; align-items: center; gap: 2rem; margin-bottom: 1.5rem; flex-wrap: wrap;
-    }
-    .bio-avatar {
-      width: 110px; height: 110px; border-radius: 50%;
-      background: rgba(255,255,255,.18); display: flex; align-items: center;
-      justify-content: center; font-size: 3.5rem; flex-shrink: 0;
-      border: 3px solid rgba(255,255,255,.35);
-    }
-    .bio-hero h2 { font-size: 1.5rem; margin-bottom: .3rem; }
-    .bio-hero .bio-title { opacity: .85; font-size: 1rem; }
-    .bio-hero .bio-org { opacity: .7; font-size: .88rem; margin-top: .25rem; }
-    .bio-stats-row { display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap; }
-    .bio-stat {
-      text-align: center; background: rgba(255,255,255,.12);
-      border-radius: 10px; padding: .6rem 1.2rem;
-    }
-    .bio-stat .num { font-size: 1.6rem; font-weight: 700; display: block; }
-    .bio-stat .lbl { font-size: .75rem; opacity: .8; }
-    .bio-section {
-      background: white; border-radius: 14px; padding: 1.5rem;
-      box-shadow: var(--shadow); margin-bottom: 1rem;
-    }
-    .bio-section h3 {
-      font-size: .95rem; color: var(--primary); margin-bottom: 1rem;
-      padding-bottom: .5rem; border-bottom: 2px solid var(--border);
-      display: flex; align-items: center; gap: .5rem;
-    }
-    .bio-timeline { list-style: none; }
-    .bio-timeline li {
-      display: flex; gap: 1rem; padding: .7rem 0;
-      border-bottom: 1px solid var(--border); align-items: flex-start;
-    }
-    .bio-timeline li:last-child { border-bottom: none; }
-    .bio-tl-year {
-      background: var(--primary); color: white; border-radius: 7px;
-      padding: .2rem .6rem; font-size: .78rem; white-space: nowrap; flex-shrink: 0;
-    }
-    .bio-skills-grid { display: flex; flex-wrap: wrap; gap: .6rem; }
-    .skill-pill {
-      background: #eef5fe; border: 1px solid #c5d9f7; color: var(--primary);
-      border-radius: 20px; padding: .4rem .9rem; font-size: .88rem;
-    }
-    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
-    @media (max-width:500px) { .contact-grid { grid-template-columns: 1fr; } }
-    .contact-item {
-      display: flex; align-items: center; gap: .7rem; padding: .8rem;
-      background: #f8fafd; border-radius: 10px; font-size: .9rem;
-    }
-    .contact-item .ci-icon { font-size: 1.3rem; }
-
-    /* ═══ شريط الصفحات العلوي ═══ */
+    /* ═══ شريط الصفحات ═══ */
     .top-pages-nav {
-      background: white; border-bottom: 1px solid var(--border);
-      display: flex; gap: .2rem; padding: .4rem 1rem; overflow-x: auto;
+      display: flex; justify-content: center; gap: 6px; flex-wrap: wrap;
+      padding: 10px 16px;
+      background: rgba(255,253,248,.85);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(6px);
     }
     .tpn-btn {
-      background: none; border: none; padding: .45rem .9rem; border-radius: 7px;
-      cursor: pointer; font-size: .85rem; color: var(--text-muted); white-space: nowrap;
-      font-family: inherit;
+      display: inline-flex; align-items: center; gap: 8px;
+      height: 44px; padding: 0 20px; border-radius: 13px; cursor: pointer;
+      border: 1px solid transparent; background: transparent;
+      color: var(--muted); font-weight: 700; font-size: .97rem;
+      transition: background .15s, color .15s;
     }
-    .tpn-btn:hover { background: #f0f4fa; color: var(--primary); }
-    .tpn-btn.active { background: var(--primary); color: white; }
+    .tpn-btn .ic { font-size: 1.2rem; }
+    .tpn-btn:hover { background: var(--cream-2); color: var(--navy); }
+    .tpn-btn.active {
+      background: var(--tile); color: var(--gold-ink);
+      border-color: var(--line-2); box-shadow: 0 3px 0 var(--tile-shadow);
+    }
 
+    /* ═══ عناوين الصفحات ═══ */
+    .page-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 14px; flex-wrap: wrap; margin-bottom: 24px;
+    }
+    .eyebrow { display: inline-flex; align-items: center; gap: 6px; color: var(--gold-deep); font-weight: 800; font-size: .85rem; }
+    .page-header h1 { font-size: clamp(1.55rem, 3vw, 2.05rem); font-weight: 800; line-height: 1.35; }
+    .page-header p { color: var(--muted); }
+    .sec-title {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 1.22rem; font-weight: 800; color: var(--text);
+      margin: 38px 0 16px;
+    }
+    .sec-title::after { content: ''; flex: 1; height: 1px; background: linear-gradient(to left, transparent, var(--line-2)); }
+
+    /* ═══ الأزرار ═══ */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 46px; padding: 0 20px; border-radius: 13px; cursor: pointer;
+      border: 1px solid transparent; font-weight: 800; font-size: .95rem;
+      text-decoration: none; transition: transform .12s, background .15s, box-shadow .15s;
+    }
+    .btn .ic { font-size: 1.15rem; }
+    .btn:active { transform: translateY(2px); }
+    .btn-primary { background: var(--navy); color: #fff; box-shadow: 0 4px 0 #07162a; }
+    .btn-primary:hover { background: var(--navy-2); }
+    .btn-gold { background: var(--gold-2); color: var(--navy); box-shadow: 0 4px 0 var(--gold-deep); }
+    .btn-gold:hover { background: #ffdb94; }
+    .btn-secondary { background: #fff; color: var(--text); border-color: var(--line-2); }
+    .btn-secondary:hover { background: var(--cream-2); }
+    .btn-del {
+      border: 1px solid #f0d2ce; background: #fff7f6; color: var(--danger);
+      border-radius: 9px; padding: 3px 12px; font-size: .8rem; font-weight: 800; cursor: pointer;
+      transition: background .15s, color .15s;
+    }
+    .btn-del:hover { background: var(--danger); color: #fff; }
+
+    /* ═══ البطل (الرئيسية) ═══ */
+    .home-hero {
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; gap: 28px;
+      padding: clamp(28px, 5vw, 52px);
+      border-radius: 28px;
+      background: radial-gradient(ellipse at 8% 15%, #2f639b, transparent 60%), var(--navy);
+      color: #fff;
+      border-bottom: 5px solid var(--gold);
+      box-shadow: 0 24px 48px rgba(16,39,68,.2);
+    }
+    .home-hero::before, .home-hero::after {
+      content: ''; position: absolute; border-radius: 50%; pointer-events: none;
+      border: 38px solid rgba(243,205,123,.07);
+    }
+    .home-hero::before { width: 300px; height: 300px; inset-inline-start: -90px; bottom: -150px; }
+    .home-hero::after { width: 160px; height: 160px; inset-inline-start: 120px; top: -90px; border-width: 22px; }
+    .home-hero > * { position: relative; }
+    .hero-mark {
+      display: grid; place-items: center; flex: none;
+      width: 96px; height: 96px; border-radius: 28px;
+      background: var(--gold-2); color: var(--navy);
+      font-size: 2.6rem; font-weight: 800;
+      box-shadow: 0 6px 0 var(--gold-deep), inset 0 1px 0 rgba(255,255,255,.6);
+    }
+    .home-hero h1 { font-size: clamp(1.75rem, 4.2vw, 2.75rem); font-weight: 800; line-height: 1.3; }
+    .home-hero p { color: #d9e4f3; font-size: clamp(1rem, 2vw, 1.15rem); margin: 8px 0 18px; max-width: 54ch; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 15px; border-radius: 999px;
+      background: rgba(243,205,123,.13); border: 1px solid rgba(243,205,123,.38);
+      color: var(--gold-2); font-size: .86rem; font-weight: 800;
+    }
+
+    /* ═══ بطاقات ورقية عامة ═══ */
+    .paper {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 7px 0 var(--lip), var(--shadow);
+    }
+
+    /* الرؤية والرسالة */
+    .vm-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .vm-card { padding: 26px 26px 24px; }
+    .vm-head { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+    .vm-card h3 { font-size: 1.2rem; font-weight: 800; color: var(--gold-ink); }
+    .vm-card .vm-kicker { font-size: .8rem; color: var(--muted); font-weight: 700; }
+    .vm-card p { color: var(--body); font-size: 1.02rem; }
+
+    /* القيم */
+    .values-row { padding: 22px 24px; }
+    .values-tags, .bio-skills-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+    .value-tag, .skill-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 16px; border-radius: 999px;
+      background: #fff; border: 1px solid var(--line-2);
+      color: var(--navy-2); font-weight: 700; font-size: .93rem;
+    }
+    .value-tag::before, .skill-pill::before {
+      content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--gold);
+    }
+
+    /* ═══ بطاقات الأقسام ═══ */
+    .quick-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+    .sections-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 22px;
+    }
+    .section-card {
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      width: 100%; text-align: center; cursor: pointer;
+      padding: 32px 20px 22px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 7px 0 var(--lip);
+      color: inherit;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .section-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: 0 11px 0 #f2dfa6, 0 20px 32px rgba(125,90,11,.1);
+    }
+    .section-card .tile { margin-bottom: 8px; }
+    .section-card h3 { font-size: 1.24rem; font-weight: 800; color: var(--gold-ink); line-height: 1.4; }
+    .section-card .sc-sub { font-size: .87rem; color: var(--muted); line-height: 1.6; }
+    .section-card .sc-link {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 6px;
+      font-size: .84rem; font-weight: 800; color: #5d4b22;
+      transition: color .15s, gap .15s;
+    }
+    .section-card .sc-link .ic { font-size: 1rem; }
+    .section-card:hover .sc-link { color: var(--gold-deep); gap: 10px; }
+
+    /* ═══ المدارس ═══ */
+    .schools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 22px; }
+    .school-card {
+      display: flex; flex-direction: column; gap: 14px;
+      padding: 24px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 7px 0 var(--lip);
+      transition: transform .18s, border-color .18s, box-shadow .18s;
+    }
+    .school-card:hover { transform: translateY(-3px); border-color: var(--gold); box-shadow: 0 10px 0 #f2dfa6, 0 18px 30px rgba(125,90,11,.08); }
+    .school-card .sc-top { display: flex; align-items: center; gap: 14px; }
+    .school-card h3 { font-size: 1.22rem; font-weight: 800; color: var(--navy); line-height: 1.4; }
+    .school-card .sc-label { font-size: .8rem; color: var(--muted); font-weight: 700; }
+    .school-card .meta { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 11px; border-radius: 999px;
+      background: var(--cream-2); border: 1px solid var(--line);
+      font-size: .8rem; font-weight: 700; color: #5d4b22;
+    }
+    .chip .ic { font-size: .95rem; }
+    .open-btn {
+      margin-top: auto;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 46px; border: 0; border-radius: 13px; cursor: pointer;
+      background: var(--navy); color: #fff; font-weight: 800;
+      box-shadow: 0 4px 0 #07162a; transition: background .15s, transform .12s;
+    }
+    .open-btn:hover { background: var(--navy-2); }
+    .open-btn:active { transform: translateY(2px); }
+
+    /* ═══ رأس المدرسة ═══ */
+    .school-header {
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+      padding: 24px 28px; margin-bottom: 28px;
+      border-radius: 24px;
+      background: radial-gradient(ellipse at 92% 0, #2f639b, transparent 60%), var(--navy);
+      color: #fff;
+      border-bottom: 5px solid var(--gold);
+      box-shadow: 0 18px 36px rgba(16,39,68,.16);
+    }
+    .school-header::after {
+      content: ''; position: absolute; width: 220px; height: 220px; border-radius: 50%;
+      inset-inline-start: -70px; bottom: -120px; border: 30px solid rgba(243,205,123,.08);
+    }
+    .school-header .sh-text { flex: 1; min-width: 200px; position: relative; }
+    .school-header .sh-kicker { font-size: .82rem; color: var(--gold-2); font-weight: 800; }
+    .school-header .school-name { font-size: clamp(1.4rem, 3vw, 1.85rem); font-weight: 800; line-height: 1.35; }
+    .school-header .school-meta { color: #c3d3e8; font-size: .93rem; }
+
+    .back-to-sections {
+      display: inline-flex; align-items: center; gap: 8px;
+      height: 42px; padding: 0 16px; margin-bottom: 18px;
+      border-radius: 12px; border: 1px solid var(--line-2); background: var(--paper);
+      color: var(--gold-ink); font-weight: 800; cursor: pointer;
+      box-shadow: 0 3px 0 var(--lip); transition: background .15s;
+    }
+    .back-to-sections:hover { background: var(--tile); }
+    .back-to-sections .ic { font-size: 1.1rem; }
+
+    /* ═══ رأس القسم ═══ */
+    .panel-head {
+      display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+      padding: 20px 22px; margin-bottom: 20px;
+    }
+    .panel-head .ph-text { flex: 1; min-width: 200px; }
+    .panel-head h3 { font-size: 1.35rem; font-weight: 800; color: var(--gold-ink); line-height: 1.4; }
+    .panel-head p { color: var(--muted); font-size: .92rem; }
+
+    .seg { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+    .tab-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      height: 42px; padding: 0 18px; border-radius: 12px; cursor: pointer;
+      border: 1px solid var(--line-2); background: #fff;
+      color: var(--muted); font-weight: 800; transition: background .15s, color .15s;
+    }
+    .tab-btn:hover { background: var(--cream-2); color: var(--navy); }
+    .tab-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: rise .25s ease; }
+    @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+    .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .info-card { padding: 24px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+    .info-card h4 { font-size: 1.12rem; font-weight: 800; color: var(--gold-ink); }
+    .info-card p { color: var(--muted); font-size: .92rem; margin-bottom: 6px; }
+
+    /* ═══ بطاقات السجلات ═══ */
+    .report-card {
+      position: relative;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-inline-start: 4px solid var(--gold);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .report-card h4 { font-size: 1.06rem; font-weight: 800; color: var(--navy) !important; margin-bottom: 2px; padding-inline-end: 72px; }
+    .report-card .date { font-size: .83rem; color: var(--muted); }
+    .report-card p { color: var(--body); }
+    .report-card .actions { position: absolute; top: 14px; inset-inline-end: 14px; display: flex; gap: 6px; }
+    .report-card a {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 10px; padding: 6px 14px; border-radius: 10px;
+      background: var(--tile) !important; color: var(--gold-ink) !important;
+      font-size: .84rem; font-weight: 800; text-decoration: none;
+    }
+    .report-card > div[style*="background"] { background: var(--cream) !important; border: 1px solid var(--line); }
+
+    /* ═══ النماذج ═══ */
+    .form-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .form-row label { font-size: .87rem; font-weight: 800; color: #3a4c63; }
+    .form-row input, .form-row select, .form-row textarea {
+      width: 100%; min-height: 46px; padding: 10px 13px;
+      border: 1.5px solid var(--line-2); border-radius: 12px; background: #fff;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .form-row textarea { min-height: 96px; resize: vertical; line-height: 1.7; }
+    .form-row input:focus, .form-row select:focus, .form-row textarea:focus {
+      outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px rgba(212,172,96,.2);
+    }
+    .fields-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 2px 18px; }
+    .shared-fields-section { padding: 24px; }
+    .section-title { display: flex; align-items: center; gap: 8px; font-weight: 800; color: var(--gold-ink); margin-bottom: 18px; }
+    .form-foot { display: flex; justify-content: flex-end; margin-top: 18px; }
+    .error-msg {
+      color: var(--danger); font-size: .88rem; font-weight: 700;
+      background: #fff5f4; border: 1px solid #f3d3cf; border-radius: 10px;
+      padding: 8px 12px; margin-bottom: 10px;
+    }
+    .form-note { font-size: .82rem; color: var(--muted); margin: -4px 0 12px; }
+
+    /* ═══ النوافذ ═══ */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 150;
+      display: grid; place-items: center; padding: 20px;
+      background: rgba(10,24,44,.55); backdrop-filter: blur(3px);
+      animation: fadeIn .18s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .modal {
+      width: min(580px, 100%); max-height: calc(100vh - 40px); overflow: auto;
+      background: var(--paper); border-radius: 24px; border-top: 5px solid var(--gold);
+      padding: 0 26px 22px;
+      box-shadow: 0 30px 70px rgba(0,0,0,.3);
+      animation: rise .22s ease;
+    }
+    .modal h2 {
+      position: sticky; top: 0; z-index: 1;
+      padding: 22px 0 14px; margin-bottom: 16px;
+      background: var(--paper); border-bottom: 1px solid var(--line);
+      font-size: 1.25rem; font-weight: 800; color: var(--navy) !important;
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; padding-top: 6px; }
+    .modal-actions .btn-primary { order: -1; }
+    .modal .btn-secondary, .modal-actions button:not(.btn) { min-height: 46px; }
+
+    /* ═══ التحميل والحالات الفارغة ═══ */
+    .loading { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 44px; color: var(--muted); grid-column: 1 / -1; }
+    .spinner { width: 24px; height: 24px; border: 3px solid var(--line-2); border-top-color: var(--gold-deep); border-radius: 50%; animation: spin .7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .empty-state {
+      grid-column: 1 / -1; text-align: center; color: var(--muted);
+      padding: 44px 20px; background: var(--paper);
+      border: 1.5px dashed var(--line-2); border-radius: 20px;
+    }
+    .empty-state .icon { display: grid; place-items: center; width: 60px; height: 60px; margin: 0 auto 10px; border-radius: 18px; background: var(--tile); color: var(--gold-ink); font-size: 1.8rem; box-shadow: 0 4px 0 var(--tile-shadow); }
+
+    #saveIndicator {
+      position: fixed; bottom: 26px; left: 50%; z-index: 300;
+      transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+      padding: 10px 22px; border-radius: 999px;
+      background: var(--navy); color: var(--gold-2); font-weight: 800;
+      border: 1px solid rgba(243,205,123,.4);
+      box-shadow: 0 12px 30px rgba(16,39,68,.3);
+      transition: opacity .25s, transform .25s;
+    }
+    #saveIndicator.visible { opacity: 1; transform: translate(-50%, 0); }
+
+    /* ═══ السيرة الذاتية ═══ */
+    .bio-hero {
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; gap: 26px; flex-wrap: wrap;
+      padding: clamp(24px, 4vw, 40px); margin-bottom: 26px;
+      border-radius: 28px;
+      background: radial-gradient(ellipse at 8% 15%, #2f639b, transparent 60%), var(--navy);
+      color: #fff; border-bottom: 5px solid var(--gold);
+      box-shadow: 0 24px 48px rgba(16,39,68,.2);
+    }
+    .bio-hero::after {
+      content: ''; position: absolute; width: 260px; height: 260px; border-radius: 50%;
+      inset-inline-start: -80px; bottom: -140px; border: 34px solid rgba(243,205,123,.07);
+    }
+    .bio-hero > * { position: relative; }
+    .bio-avatar {
+      display: grid; place-items: center; flex: none;
+      width: 104px; height: 104px; border-radius: 30px;
+      background: var(--gold-2); color: var(--navy);
+      font-size: 2.1rem; font-weight: 800;
+      box-shadow: 0 6px 0 var(--gold-deep), inset 0 1px 0 rgba(255,255,255,.6);
+    }
+    .bio-hero h2 { font-size: clamp(1.5rem, 3.4vw, 2.1rem); font-weight: 800; line-height: 1.3; }
+    .bio-title { color: var(--gold-2); font-weight: 800; font-size: 1.05rem; }
+    .bio-org { color: #c3d3e8; font-size: .93rem; }
+    .bio-stats-row { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+    .bio-stat {
+      min-width: 110px; padding: 8px 16px; border-radius: 14px; text-align: center;
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.15);
+    }
+    .bio-stat .num { display: block; font-size: 1.35rem; font-weight: 800; color: var(--gold-2); line-height: 1.4; }
+    .bio-stat .lbl { font-size: .78rem; color: #c3d3e8; }
+    .bio-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .bio-section { padding: 22px 24px; }
+    .bio-section.wide { grid-column: 1 / -1; }
+    .bio-section h3 { display: flex; align-items: center; gap: 12px; font-size: 1.12rem; font-weight: 800; color: var(--gold-ink); margin-bottom: 16px; }
+    .bio-timeline { list-style: none; position: relative; padding-inline-start: 22px; }
+    .bio-timeline::before { content: ''; position: absolute; inset-inline-start: 5px; top: 8px; bottom: 8px; width: 2px; background: var(--line-2); }
+    .bio-timeline li { position: relative; display: flex; flex-direction: column; padding: 4px 0 12px; color: var(--body); }
+    .bio-timeline li::before {
+      content: ''; position: absolute; inset-inline-start: -22px; top: 11px;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--gold); box-shadow: 0 0 0 3px var(--paper);
+    }
+    .bio-tl-year { font-size: .8rem; font-weight: 800; color: var(--gold-deep); }
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+    .contact-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 14px; border-radius: 13px; background: #fff; border: 1px solid var(--line);
+      color: var(--body); font-weight: 500;
+    }
+    .contact-item .ic { font-size: 1.25rem; color: var(--gold-deep); }
+
+    /* ═══ التذييل ═══ */
+    .site-footer {
+      padding: 18px 16px; text-align: center;
+      background: var(--navy); color: #c3d3e8; font-size: .86rem;
+      border-top: 4px solid var(--gold);
+    }
+    .site-footer strong { color: var(--gold-2); }
+
+    /* ═══ الشاشات الصغيرة ═══ */
+    @media (max-width: 780px) {
+      .vm-grid, .bio-grid { grid-template-columns: 1fr; }
+      .home-hero { flex-direction: column; text-align: center; }
+      .home-hero p { margin-inline: auto; }
+      .brand small { display: none; }
+      .nav-actions button span { display: none; }
+      .nav-actions button { padding: 0 11px; }
+    }
+    @media (max-width: 520px) {
+      .navbar { padding: 10px 12px; }
+      .brand strong { font-size: 1.05rem; }
+      .brand-tail { display: none; }
+      .sections-grid > :last-child:nth-child(odd), .quick-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+      .tpn-btn { padding: 0 12px; font-size: .9rem; }
+      .sections-grid, .quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .section-card { padding: 22px 10px 16px; border-radius: 20px; }
+      .section-card h3 { font-size: 1.02rem; }
+      .section-card .sc-sub { display: none; }
+      .tile.lg { width: 56px; height: 56px; font-size: 1.7rem; }
+      .modal { padding: 0 18px 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
+    }
   </style>
 </head>
 <body>
+
+  <!-- مكتبة الأيقونات -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+      <symbol id="i-school" viewBox="0 0 24 24"><path d="M3.5 21V10.5L12 5l8.5 5.5V21"/><path d="M9.5 21v-5.5h5V21"/><path d="M12 5V2.5h3.2"/><path d="M7.5 12.5h.01M16.5 12.5h.01"/><path d="M2 21h20"/></symbol>
+      <symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16.3c.7-1.5 1.8-2.3 3.2-2.3s2.5.8 3.2 2.3"/><path d="M14.5 10h4M14.5 13.5h3"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2M14 14h2M8 17h2"/></symbol>
+      <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5l1.9 5.4 5.6 1.6-5.6 1.9L12 18l-1.9-5.6-5.6-1.9 5.6-1.6z"/><path d="M19 3.5v3M17.5 5h3"/></symbol>
+      <symbol id="i-report" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c.6-3.3 2.7-5 5.5-5s4.9 1.7 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.6 14.2c2.2.3 3.6 1.8 4.1 4.3"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.7"/><path d="M5 20.5c.9-3.8 3.6-5.8 7-5.8s6.1 2 7 5.8"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/><path d="M14 4h6v6M20 4l-9 9"/></symbol>
+      <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3"/><path d="M14 8l4 4-4 4M18 12H9"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4.5L17 13H5"/></symbol>
+      <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6.5 4h11l3.5 5-9 11L3 9z"/><path d="M3 9h18M9.5 4 12 20l2.5-16"/></symbol>
+      <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6.5 11v5c1.5 1.6 3.4 2.4 5.5 2.4s4-.8 5.5-2.4v-5"/><path d="M21.5 9v5"/></symbol>
+      <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12.5h18"/></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20.5h7M10 17h4"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+      <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 9h4a1 1 0 0 1 1 1v11M2 21h20"/><path d="M8 8h3M8 12h3M8 16h3"/></symbol>
+      <symbol id="i-hash" viewBox="0 0 24 24"><path d="M5 9h15M4 15h15M10 3 8 21M16 3l-2 18"/></symbol>
+      <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    </defs>
+  </svg>
 
   <!-- شاشة الوصول -->
   <div id="cloudAccess">
     <!-- تُملأ ديناميكياً بواسطة cloud-runtime.js -->
     <div class="access-box">
-      <div class="logo">🏫</div>
       <h2>بصمة – دعم التميز المدرسي</h2>
       <p class="hint">جارٍ التحقق من جلستك…</p>
     </div>
@@ -628,94 +645,100 @@
   <!-- التطبيق الرئيسي -->
   <div id="app">
 
-    <!-- شريط التنقل -->
+    <!-- الرأس -->
     <nav class="navbar">
       <div class="brand">
-        <span>🏫</span>
-        <span>بصمة – دعم التميز المدرسي</span>
+        <span class="mark" aria-hidden="true">ب</span>
+        <span class="brand-text">
+          <strong>بصمة<span class="brand-tail"> – دعم التميز المدرسي</span></strong>
+          <small>الإشراف التربوي · تعليم مكة المكرمة</small>
+        </span>
         <span id="adminBadge" hidden>مشرف</span>
       </div>
       <div class="nav-actions">
-        <button id="backBtn" onclick="showAdminView()" hidden>← القائمة</button>
-        <button onclick="tamayuzLogout()">خروج</button>
+        <button id="backBtn" onclick="showAdminView()" hidden><svg class="ic"><use href="#i-back"/></svg><span>المدارس</span></button>
+        <button onclick="tamayuzLogout()"><svg class="ic"><use href="#i-logout"/></svg><span>خروج</span></button>
       </div>
     </nav>
 
-    <!-- شريط التنقل بين الصفحات -->
+    <!-- شريط الصفحات -->
     <div class="top-pages-nav" id="topPagesNav">
-      <button class="tpn-btn active" id="navHome" onclick="showHomeView()">🏠 الرئيسية</button>
-      <button class="tpn-btn" id="navBio" onclick="showBioView()">👤 السيرة الذاتية</button>
-      <button class="tpn-btn" id="navSchools" onclick="showAdminView()">🏫 المدارس</button>
+      <button class="tpn-btn active" id="navHome" onclick="showHomeView()"><svg class="ic"><use href="#i-home"/></svg>الرئيسية</button>
+      <button class="tpn-btn" id="navBio" onclick="showBioView()"><svg class="ic"><use href="#i-user"/></svg>السيرة الذاتية</button>
+      <button class="tpn-btn" id="navSchools" onclick="showAdminView()"><svg class="ic"><use href="#i-school"/></svg>المدارس</button>
     </div>
 
-    <!-- المحتوى -->
     <main>
 
       <!-- ═══ الرئيسية ═══ -->
       <div id="homeView" class="content" hidden>
-        <div style="max-width:900px;margin:0 auto;">
-          <div class="home-hero">
-            <div class="hero-icon">🎯</div>
-            <div>
-              <h1>بصمة في الدعم الإشرافي</h1>
-              <p>منصة إشرافية متكاملة لدعم التميز المدرسي وتطوير الأداء التعليمي</p>
-              <span class="hero-badge">الإدارة العامة للتعليم بمكة المكرمة</span>
-            </div>
+        <section class="home-hero">
+          <div class="hero-mark" aria-hidden="true">ب</div>
+          <div>
+            <h1>بصمة في الدعم الإشرافي</h1>
+            <p>منصة إشرافية متكاملة لدعم التميز المدرسي، وتطوير الممارسات التعليمية، وتحسين نواتج التعلم.</p>
+            <span class="hero-badge"><svg class="ic"><use href="#i-building"/></svg>الإدارة العامة للتعليم بمكة المكرمة</span>
           </div>
+        </section>
 
-          <div class="vm-grid">
-            <div class="vm-card">
-              <h3>🌟 الرؤية المهنية</h3>
-              <p>بناء مجتمع تعليمي متميز يُحقق نقلة نوعية في جودة التعليم، من خلال إشراف تربوي فاعل يُمكِّن المعلمين ويُنمّي إمكاناتهم، ويرتقي بمستوى التحصيل الأكاديمي لدى الطلاب.</p>
+        <h2 class="sec-title">الرؤية والرسالة</h2>
+        <div class="vm-grid">
+          <article class="vm-card paper">
+            <div class="vm-head">
+              <span class="tile"><svg class="ic"><use href="#i-eye"/></svg></span>
+              <div><div class="vm-kicker">إلى أين نتجه</div><h3>الرؤية المهنية</h3></div>
             </div>
-            <div class="vm-card mission">
-              <h3>🚀 الرسالة المهنية</h3>
-              <p>تقديم دعم إشرافي تطويري متكامل يعتمد على البيانات والأدلة، يرتكز على بناء شراكات حقيقية مع المعلمين والقيادات المدرسية، لتحقيق مدارس متعلِّمة ومعلمين متميزين.</p>
+            <p>بناء مجتمع تعليمي متميز يُحقق نقلة نوعية في جودة التعليم، من خلال إشراف تربوي فاعل يُمكِّن المعلمين ويُنمّي إمكاناتهم، ويرتقي بمستوى التحصيل الأكاديمي لدى الطلاب.</p>
+          </article>
+          <article class="vm-card paper">
+            <div class="vm-head">
+              <span class="tile"><svg class="ic"><use href="#i-flag"/></svg></span>
+              <div><div class="vm-kicker">كيف نعمل</div><h3>الرسالة المهنية</h3></div>
             </div>
-          </div>
+            <p>تقديم دعم إشرافي تطويري متكامل يعتمد على البيانات والأدلة، يرتكز على بناء شراكات حقيقية مع المعلمين والقيادات المدرسية، لتحقيق مدارس متعلِّمة ومعلمين متميزين.</p>
+          </article>
+        </div>
 
-          <div class="values-row">
-            <h3>💎 القيم المهنية</h3>
-            <div class="values-tags">
-              <span class="value-tag">التميز والإتقان</span>
-              <span class="value-tag">الشراكة والتعاون</span>
-              <span class="value-tag">التطوير المستمر</span>
-              <span class="value-tag">الأثر الإيجابي</span>
-              <span class="value-tag">الابتكار والإبداع</span>
-              <span class="value-tag">المسؤولية والأمانة</span>
-              <span class="value-tag">الاحترافية</span>
-            </div>
+        <h2 class="sec-title">القيم المهنية</h2>
+        <div class="values-row paper">
+          <div class="values-tags">
+            <span class="value-tag">التميز والإتقان</span>
+            <span class="value-tag">الشراكة والتعاون</span>
+            <span class="value-tag">التطوير المستمر</span>
+            <span class="value-tag">الأثر الإيجابي</span>
+            <span class="value-tag">الابتكار والإبداع</span>
+            <span class="value-tag">المسؤولية والأمانة</span>
+            <span class="value-tag">الاحترافية</span>
           </div>
+        </div>
 
-          <div class="quick-grid">
-            <div class="quick-card" onclick="showAdminView()">
-              <div class="qc-icon">🏫</div>
-              <h4>مدارسي</h4>
-              <p>متابعة المدارس المُشرف عليها</p>
-            </div>
-            <div class="quick-card" onclick="showBioView()">
-              <div class="qc-icon">👤</div>
-              <h4>السيرة الذاتية</h4>
-              <p>ملف عبدالله الشمراني المهني</p>
-            </div>
-            <div class="quick-card">
-              <div class="qc-icon">📊</div>
-              <h4>التقارير الأسبوعية</h4>
-              <p>متابعة التقارير الدورية</p>
-            </div>
-            <div class="quick-card">
-              <div class="qc-icon">📋</div>
-              <h4>الزيارات الإشرافية</h4>
-              <p>توثيق وتحليل الزيارات</p>
-            </div>
-          </div>
+        <h2 class="sec-title">الوصول السريع</h2>
+        <div class="quick-grid">
+          <button type="button" class="section-card" onclick="showAdminView()">
+            <span class="tile lg"><svg class="ic"><use href="#i-school"/></svg></span>
+            <h3>مدارسي</h3>
+            <span class="sc-sub">متابعة المدارس المُشرف عليها وسجلاتها</span>
+            <span class="sc-link">الدخول إلى القسم <svg class="ic"><use href="#i-arrow"/></svg></span>
+          </button>
+          <button type="button" class="section-card" onclick="showBioView()">
+            <span class="tile lg"><svg class="ic"><use href="#i-user"/></svg></span>
+            <h3>السيرة الذاتية</h3>
+            <span class="sc-sub">الملف المهني للمشرف التربوي</span>
+            <span class="sc-link">الدخول إلى القسم <svg class="ic"><use href="#i-arrow"/></svg></span>
+          </button>
+          <button type="button" class="section-card" onclick="window.open('https://abd2016sh-droid.github.io/basmah-school/basmah/admin','_blank')">
+            <span class="tile lg"><svg class="ic"><use href="#i-home"/></svg></span>
+            <h3>بصمة للمدارس</h3>
+            <span class="sc-sub">منصة المدرسة المتكاملة</span>
+            <span class="sc-link">فتح الموقع <svg class="ic"><use href="#i-external"/></svg></span>
+          </button>
         </div>
       </div>
 
       <!-- ═══ السيرة الذاتية ═══ -->
       <div id="bioView" class="content" hidden>
-        <div class="bio-hero">
-          <div class="bio-avatar">👨‍💼</div>
+        <section class="bio-hero">
+          <div class="bio-avatar" aria-hidden="true">ع</div>
           <div>
             <h2>عبدالله بن محمد الشمراني</h2>
             <div class="bio-title">مشرف تربوي — التعليم العام</div>
@@ -726,216 +749,218 @@
               <div class="bio-stat"><span class="num">مكة</span><span class="lbl">المكرمة</span></div>
             </div>
           </div>
-        </div>
+        </section>
 
-        <div class="bio-section">
-          <h3>🎓 المؤهلات العلمية</h3>
-          <ul class="bio-timeline">
-            <li><span class="bio-tl-year">ماجستير</span><span>الإدارة التربوية — جامعة أم القرى</span></li>
-            <li><span class="bio-tl-year">بكالوريوس</span><span>التربية وعلم النفس — جامعة أم القرى</span></li>
-          </ul>
-        </div>
-
-        <div class="bio-section">
-          <h3>💼 المسيرة المهنية</h3>
-          <ul class="bio-timeline">
-            <li><span class="bio-tl-year">2016 — الآن</span><span>مشرف تربوي — الإدارة العامة للتعليم بمكة المكرمة</span></li>
-            <li><span class="bio-tl-year">2010 — 2016</span><span>رئيس قسم — مدرسة ثانوية بمكة المكرمة</span></li>
-            <li><span class="bio-tl-year">2003 — 2010</span><span>معلم رياضيات — مدارس التعليم العام بمكة المكرمة</span></li>
-          </ul>
-        </div>
-
-        <div class="bio-section">
-          <h3>🏫 المدارس المُشرف عليها حالياً</h3>
-          <ul class="bio-timeline">
-            <li><span class="bio-tl-year">26228</span><span>مدرسة محمد بن سعود الابتدائية</span></li>
-            <li><span class="bio-tl-year">26318</span><span>مدرسة المسور الابتدائية</span></li>
-            <li><span class="bio-tl-year">26716</span><span>مدرسة ابن عقيل الابتدائية</span></li>
-          </ul>
-        </div>
-
-        <div class="bio-section">
-          <h3>🛠️ المهارات والكفاءات</h3>
-          <div class="bio-skills-grid">
-            <span class="skill-pill">الإشراف التربوي التطويري</span>
-            <span class="skill-pill">تحليل بيانات التعليم</span>
-            <span class="skill-pill">خطط التحسين المدرسي</span>
-            <span class="skill-pill">التقنية التعليمية</span>
-            <span class="skill-pill">برمجة تطبيقات تعليمية</span>
-            <span class="skill-pill">تصميم المواد التدريبية</span>
-            <span class="skill-pill">قيادة ورش العمل</span>
-            <span class="skill-pill">البحث الإجرائي</span>
-            <span class="skill-pill">مهارات التواصل</span>
+        <div class="bio-grid">
+          <div class="bio-section paper">
+            <h3><span class="tile sm"><svg class="ic"><use href="#i-cap"/></svg></span>المؤهلات العلمية</h3>
+            <ul class="bio-timeline">
+              <li><span class="bio-tl-year">ماجستير</span><span>الإدارة التربوية — جامعة أم القرى</span></li>
+              <li><span class="bio-tl-year">بكالوريوس</span><span>التربية وعلم النفس — جامعة أم القرى</span></li>
+            </ul>
           </div>
-        </div>
 
-        <div class="bio-section">
-          <h3>🏆 الإنجازات والمبادرات</h3>
-          <ul class="bio-timeline">
-            <li><span class="bio-tl-year">2024</span><span>تطوير منصة «بصمة» الإشرافية الرقمية لدعم التميز المدرسي</span></li>
-            <li><span class="bio-tl-year">2023</span><span>مبادرة «منافسون» للاختبارات المركزية في المرحلة الابتدائية</span></li>
-            <li><span class="bio-tl-year">2022</span><span>تطوير برامج تدريبية لتعزيز كفاءات المعلمين في التقنية التعليمية</span></li>
-          </ul>
-        </div>
+          <div class="bio-section paper">
+            <h3><span class="tile sm"><svg class="ic"><use href="#i-brief"/></svg></span>المسيرة المهنية</h3>
+            <ul class="bio-timeline">
+              <li><span class="bio-tl-year">2016 — الآن</span><span>مشرف تربوي — الإدارة العامة للتعليم بمكة المكرمة</span></li>
+              <li><span class="bio-tl-year">2010 — 2016</span><span>رئيس قسم — مدرسة ثانوية بمكة المكرمة</span></li>
+              <li><span class="bio-tl-year">2003 — 2010</span><span>معلم رياضيات — مدارس التعليم العام بمكة المكرمة</span></li>
+            </ul>
+          </div>
 
-        <div class="bio-section">
-          <h3>📞 التواصل</h3>
-          <div class="contact-grid">
-            <div class="contact-item"><span class="ci-icon">📍</span> شرائع المجاهدين، مكة المكرمة</div>
-            <div class="contact-item"><span class="ci-icon">🏛️</span> الإدارة العامة للتعليم بمكة المكرمة</div>
+          <div class="bio-section paper">
+            <h3><span class="tile sm"><svg class="ic"><use href="#i-school"/></svg></span>المدارس المُشرف عليها حالياً</h3>
+            <ul class="bio-timeline">
+              <li><span class="bio-tl-year">26228</span><span>مدرسة محمد بن سعود الابتدائية</span></li>
+              <li><span class="bio-tl-year">26318</span><span>مدرسة المسور الابتدائية</span></li>
+              <li><span class="bio-tl-year">26716</span><span>مدرسة ابن عقيل الابتدائية</span></li>
+            </ul>
+          </div>
+
+          <div class="bio-section paper">
+            <h3><span class="tile sm"><svg class="ic"><use href="#i-trophy"/></svg></span>الإنجازات والمبادرات</h3>
+            <ul class="bio-timeline">
+              <li><span class="bio-tl-year">2024</span><span>تطوير منصة «بصمة» الإشرافية الرقمية لدعم التميز المدرسي</span></li>
+              <li><span class="bio-tl-year">2023</span><span>مبادرة «منافسون» للاختبارات المركزية في المرحلة الابتدائية</span></li>
+              <li><span class="bio-tl-year">2022</span><span>تطوير برامج تدريبية لتعزيز كفاءات المعلمين في التقنية التعليمية</span></li>
+            </ul>
+          </div>
+
+          <div class="bio-section paper wide">
+            <h3><span class="tile sm"><svg class="ic"><use href="#i-spark"/></svg></span>المهارات والكفاءات</h3>
+            <div class="bio-skills-grid">
+              <span class="skill-pill">الإشراف التربوي التطويري</span>
+              <span class="skill-pill">تحليل بيانات التعليم</span>
+              <span class="skill-pill">خطط التحسين المدرسي</span>
+              <span class="skill-pill">التقنية التعليمية</span>
+              <span class="skill-pill">برمجة تطبيقات تعليمية</span>
+              <span class="skill-pill">تصميم المواد التدريبية</span>
+              <span class="skill-pill">قيادة ورش العمل</span>
+              <span class="skill-pill">البحث الإجرائي</span>
+              <span class="skill-pill">مهارات التواصل</span>
+            </div>
+          </div>
+
+          <div class="bio-section paper wide">
+            <h3><span class="tile sm"><svg class="ic"><use href="#i-pin"/></svg></span>التواصل</h3>
+            <div class="contact-grid">
+              <div class="contact-item"><svg class="ic"><use href="#i-pin"/></svg>شرائع المجاهدين، مكة المكرمة</div>
+              <div class="contact-item"><svg class="ic"><use href="#i-building"/></svg>الإدارة العامة للتعليم بمكة المكرمة</div>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- ═══════════════════════════
-           لوحة المشرف
-      ═══════════════════════════ -->
+      <!-- ═══ لوحة المشرف: المدارس ═══ -->
       <div id="adminView" hidden class="content">
-        <div class="page-header" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;">
+        <div class="page-header">
           <div>
+            <span class="eyebrow"><svg class="ic"><use href="#i-school"/></svg>لوحة المشرف</span>
             <h1>المدارس المُشرَف عليها</h1>
-            <p>إدارة المدارس وسجلات الإشراف</p>
+            <p>اختر مدرسة لفتح سجلها الإشرافي وأقسامها.</p>
           </div>
-          <button class="btn btn-primary" onclick="openCreateSchool()">+ إضافة مدرسة</button>
+          <button class="btn btn-gold" onclick="openCreateSchool()"><svg class="ic"><use href="#i-plus"/></svg>إضافة مدرسة</button>
         </div>
         <div id="schoolsGrid" class="schools-grid">
           <div class="loading"><div class="spinner"></div> جارٍ تحميل البيانات…</div>
         </div>
       </div>
 
-      <!-- ═══════════════════════════
-           لوحة المدرسة
-      ═══════════════════════════ -->
-      <div id="schoolView" hidden>
+      <!-- ═══ لوحة المدرسة ═══ -->
+      <div id="schoolView" class="content" hidden>
         <div class="school-header">
-          <div>
+          <span class="tile lg gold"><svg class="ic"><use href="#i-school"/></svg></span>
+          <div class="sh-text">
+            <div class="sh-kicker">السجل الإشرافي للمدرسة</div>
             <div class="school-name" id="svSchoolName">—</div>
             <div class="school-meta" id="svSchoolMeta">—</div>
           </div>
         </div>
 
-        <!-- شبكة الأقسام (الصفحة الرئيسية للمدرسة) -->
+        <!-- شبكة الأقسام -->
         <div id="sectionsGrid" class="sections-grid">
-          <div class="section-card sc-blue" onclick="openSection('profile')">
-            <div class="sc-icon">🏫</div>
+          <button type="button" class="section-card" onclick="openSection('profile')">
+            <span class="tile lg"><svg class="ic"><use href="#i-id"/></svg></span>
             <h3>البيانات الأساسية</h3>
-            <div class="sc-sub">المعلومات العامة والحقول المشتركة للمدرسة</div>
-            <div class="sc-link">الدخول إلى القسم ←</div>
-          </div>
+            <span class="sc-sub">المعلومات العامة والحقول المشتركة للمدرسة</span>
+            <span class="sc-link">الدخول إلى القسم <svg class="ic"><use href="#i-arrow"/></svg></span>
+          </button>
 
-          <div class="section-card sc-amber" onclick="openExternalBasmah()">
-            <div class="sc-icon">🏠</div>
+          <button type="button" class="section-card" onclick="openExternalBasmah()">
+            <span class="tile lg"><svg class="ic"><use href="#i-home"/></svg></span>
             <h3>بصمة المدرسة المتكاملة</h3>
-            <div class="sc-sub">صفحة المدرسة في موقع بصمة للمدارس</div>
-            <div class="sc-link">فتح الموقع ↗</div>
-          </div>
+            <span class="sc-sub">صفحة المدرسة في موقع بصمة للمدارس</span>
+            <span class="sc-link">فتح الموقع <svg class="ic"><use href="#i-external"/></svg></span>
+          </button>
 
-          <div class="section-card sc-green" onclick="openSection('calendar')">
-            <div class="sc-icon">📅</div>
+          <button type="button" class="section-card" onclick="openSection('calendar')">
+            <span class="tile lg"><svg class="ic"><use href="#i-calendar"/></svg></span>
             <h3>التقويم</h3>
-            <div class="sc-sub">التقويم الداخلي والخارجي للمدرسة</div>
-            <div class="sc-link">الدخول إلى القسم ←</div>
-          </div>
+            <span class="sc-sub">التقويم الخارجي والداخلي للمدرسة</span>
+            <span class="sc-link">الدخول إلى القسم <svg class="ic"><use href="#i-arrow"/></svg></span>
+          </button>
 
-          <div class="section-card sc-teal" onclick="openSection('improvement')">
-            <div class="sc-icon">📈</div>
+          <button type="button" class="section-card" onclick="openSection('improvement')">
+            <span class="tile lg"><svg class="ic"><use href="#i-trend"/></svg></span>
             <h3>متابعة خطة التحسين</h3>
-            <div class="sc-sub">مراجعة الخطة وتقديم تغذية راجعة</div>
-            <div class="sc-link">الدخول إلى القسم ←</div>
-          </div>
+            <span class="sc-sub">مراجعة الخطة وتقديم التغذية الراجعة</span>
+            <span class="sc-link">الدخول إلى القسم <svg class="ic"><use href="#i-arrow"/></svg></span>
+          </button>
 
-          <div class="section-card sc-purple" onclick="openSection('initiatives')">
-            <div class="sc-icon">✨</div>
+          <button type="button" class="section-card" onclick="openSection('initiatives')">
+            <span class="tile lg"><svg class="ic"><use href="#i-spark"/></svg></span>
             <h3>مبادرات المدرسة</h3>
-            <div class="sc-sub">أعمال ومبادرات المدرسة مع ملفات PDF</div>
-            <div class="sc-link">الدخول إلى القسم ←</div>
-          </div>
+            <span class="sc-sub">أعمال المدرسة الموثّقة بملفات PDF</span>
+            <span class="sc-link">الدخول إلى القسم <svg class="ic"><use href="#i-arrow"/></svg></span>
+          </button>
 
-          <div class="section-card sc-pink" onclick="openSection('reports')">
-            <div class="sc-icon">📋</div>
+          <button type="button" class="section-card" onclick="openSection('reports')">
+            <span class="tile lg"><svg class="ic"><use href="#i-report"/></svg></span>
             <h3>التقارير</h3>
-            <div class="sc-sub">زيارات المعلمين والدروس التطبيقية</div>
-            <div class="sc-link">الدخول إلى القسم ←</div>
-          </div>
+            <span class="sc-sub">زيارات المعلمين والدروس التطبيقية</span>
+            <span class="sc-link">الدخول إلى القسم <svg class="ic"><use href="#i-arrow"/></svg></span>
+          </button>
 
-          <div class="section-card sc-rose" onclick="openSection('meetings')">
-            <div class="sc-icon">👥</div>
+          <button type="button" class="section-card" onclick="openSection('meetings')">
+            <span class="tile lg"><svg class="ic"><use href="#i-users"/></svg></span>
             <h3>الاجتماعات</h3>
-            <div class="sc-sub">اجتماعات طاقم المدرسة والمعلمين</div>
-            <div class="sc-link">الدخول إلى القسم ←</div>
-          </div>
+            <span class="sc-sub">اجتماعات طاقم المدرسة والمعلمين</span>
+            <span class="sc-link">الدخول إلى القسم <svg class="ic"><use href="#i-arrow"/></svg></span>
+          </button>
         </div>
 
-        <!-- زر الرجوع للشبكة -->
+        <!-- الرجوع للأقسام -->
         <button id="backToSections" class="back-to-sections" hidden onclick="showSectionsGrid()">
-          ← العودة إلى أقسام المدرسة
+          <svg class="ic"><use href="#i-back"/></svg>العودة إلى أقسام المدرسة
         </button>
 
-        <!-- تبويب: بيانات المدرسة -->
-        <div id="tab-profile" class="tab-panel active">
-          <div class="shared-fields-section">
-            <div class="section-title">🔗 البيانات المشتركة (تظهر في موقع بصمة المتكاملة)</div>
-            <div class="fields-grid" id="sharedFieldsGrid">
-              <!-- تُملأ ديناميكياً -->
-            </div>
+        <!-- قسم: البيانات الأساسية -->
+        <div id="tab-profile" class="tab-panel">
+          <div class="panel-head paper">
+            <span class="tile"><svg class="ic"><use href="#i-id"/></svg></span>
+            <div class="ph-text"><h3>البيانات الأساسية</h3><p>الحقول المشتركة التي تظهر أيضاً في موقع بصمة المتكاملة.</p></div>
           </div>
-          <div style="text-align:left;margin-top:1rem;">
-            <button class="btn btn-primary" onclick="saveSharedFields()">💾 حفظ البيانات</button>
+          <div class="shared-fields-section paper">
+            <div class="fields-grid" id="sharedFieldsGrid"></div>
+            <div class="form-foot">
+              <button class="btn btn-primary" onclick="saveSharedFields()"><svg class="ic"><use href="#i-save"/></svg>حفظ البيانات</button>
+            </div>
           </div>
         </div>
 
         <!-- قسم: التقويم -->
         <div id="tab-calendar" class="tab-panel">
-          <div style="margin-bottom:1rem;">
-            <h3 style="color:#059669;margin-bottom:.5rem;">📅 تقويم المدرسة</h3>
-            <p style="font-size:.85rem;color:var(--text-muted);">التقويم الخارجي والداخلي</p>
+          <div class="panel-head paper">
+            <span class="tile"><svg class="ic"><use href="#i-calendar"/></svg></span>
+            <div class="ph-text"><h3>تقويم المدرسة</h3><p>التقويم الخارجي والداخلي، مستمدّان من موقع بصمة للمدارس لتجنّب تكرار العمل.</p></div>
           </div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;">
-            <div class="report-card" style="border-right:4px solid #059669;">
-              <h4 style="color:#059669;">📆 التقويم الخارجي</h4>
-              <p style="font-size:.85rem;color:var(--text-muted);margin:.5rem 0 1rem;">المناسبات والأحداث من موقع بصمة للمدارس</p>
-              <button class="btn btn-primary" onclick="openExternalCalendar()">فتح التقويم الخارجي ↗</button>
+          <div class="split">
+            <div class="info-card paper">
+              <span class="tile sm"><svg class="ic"><use href="#i-calendar"/></svg></span>
+              <h4>التقويم الخارجي</h4>
+              <p>نتائج التقويم الخارجي للمدرسة كما هي في موقع بصمة للمدارس.</p>
+              <button class="btn btn-primary" onclick="openExternalCalendar()"><svg class="ic"><use href="#i-external"/></svg>فتح التقويم الخارجي</button>
             </div>
-            <div class="report-card" style="border-right:4px solid #0891b2;">
-              <h4 style="color:#0891b2;">📝 التقويم الداخلي</h4>
-              <p style="font-size:.85rem;color:var(--text-muted);margin:.5rem 0 1rem;">أحداث وزيارات خاصة بالمشرف</p>
-              <button class="btn btn-primary" onclick="alert('سيضاف قريباً — تحت التطوير')">إدارة التقويم الداخلي</button>
+            <div class="info-card paper">
+              <span class="tile sm"><svg class="ic"><use href="#i-report"/></svg></span>
+              <h4>التقويم الداخلي</h4>
+              <p>نتائج التقويم الذاتي للمدرسة كما هي في موقع بصمة للمدارس.</p>
+              <button class="btn btn-secondary" onclick="openExternalCalendar()"><svg class="ic"><use href="#i-external"/></svg>فتح التقويم الداخلي</button>
             </div>
           </div>
         </div>
 
         <!-- قسم: متابعة خطة التحسين -->
         <div id="tab-improvement" class="tab-panel">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem;">
-            <h3 style="color:#0891b2;">📈 متابعة خطة التحسين</h3>
-            <button class="btn btn-primary" onclick="openImprovementForm()">+ تغذية راجعة</button>
+          <div class="panel-head paper">
+            <span class="tile"><svg class="ic"><use href="#i-trend"/></svg></span>
+            <div class="ph-text"><h3>متابعة خطة التحسين</h3><p>مراجعة خطة المدرسة وتقديم تغذية راجعة تظهر لها.</p></div>
+            <button class="btn btn-gold" onclick="openImprovementForm()"><svg class="ic"><use href="#i-plus"/></svg>تغذية راجعة</button>
           </div>
-          <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:1rem;">مراجعات وتغذية راجعة على خطة تحسين المدرسة</p>
           <div id="improvementList"></div>
         </div>
 
         <!-- قسم: مبادرات المدرسة -->
         <div id="tab-initiatives" class="tab-panel">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem;">
-            <h3 style="color:#7c3aed;">✨ مبادرات وأعمال المدرسة</h3>
-            <button class="btn btn-primary" onclick="openInitiativeForm()">+ مبادرة جديدة</button>
+          <div class="panel-head paper">
+            <span class="tile"><svg class="ic"><use href="#i-spark"/></svg></span>
+            <div class="ph-text"><h3>مبادرات المدرسة</h3><p>أعمال المدرسة الموثّقة مع روابط ملفات PDF وتلخيص عام لكل مبادرة.</p></div>
+            <button class="btn btn-gold" onclick="openInitiativeForm()"><svg class="ic"><use href="#i-plus"/></svg>مبادرة جديدة</button>
           </div>
-          <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:1rem;">أعمال المدرسة الموثّقة مع ملفات PDF</p>
           <div id="initiativesList"></div>
         </div>
 
-        <!-- قسم: التقارير (زيارات المعلمين + الدروس التطبيقية) -->
+        <!-- قسم: التقارير -->
         <div id="tab-reports" class="tab-panel">
-          <div style="margin-bottom:1rem;">
-            <h3 style="color:#db2777;">📋 التقارير</h3>
-            <p style="font-size:.85rem;color:var(--text-muted);">زيارات المعلمين والدروس التطبيقية</p>
+          <div class="panel-head paper">
+            <span class="tile"><svg class="ic"><use href="#i-report"/></svg></span>
+            <div class="ph-text"><h3>التقارير</h3><p>زيارات المعلمين والدروس التطبيقية.</p></div>
+            <button class="btn btn-gold" id="rpt-add-btn" onclick="openVisitForm()">+ زيارة جديدة</button>
           </div>
-          <div style="display:flex;gap:.5rem;margin-bottom:1rem;flex-wrap:wrap;">
-            <button class="tab-btn active" id="rpt-tab-visits" onclick="switchReportType('visits')">📋 زيارات المعلمين</button>
-            <button class="tab-btn" id="rpt-tab-lessons" onclick="switchReportType('lessons')">🎓 الدروس التطبيقية</button>
-          </div>
-          <div style="display:flex;justify-content:flex-end;margin-bottom:.8rem;">
-            <button class="btn btn-primary" id="rpt-add-btn" onclick="openVisitForm()">+ زيارة جديدة</button>
+          <div class="seg">
+            <button class="tab-btn active" id="rpt-tab-visits" onclick="switchReportType('visits')"><svg class="ic"><use href="#i-report"/></svg>زيارات المعلمين</button>
+            <button class="tab-btn" id="rpt-tab-lessons" onclick="switchReportType('lessons')"><svg class="ic"><use href="#i-cap"/></svg>الدروس التطبيقية</button>
           </div>
           <div id="visitsList"></div>
           <div id="lessonsList" hidden></div>
@@ -943,24 +968,26 @@
 
         <!-- قسم: الاجتماعات -->
         <div id="tab-meetings" class="tab-panel">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem;">
-            <h3 style="color:#e11d48;">👥 الاجتماعات</h3>
-            <button class="btn btn-primary" onclick="openMeetingForm()">+ اجتماع جديد</button>
+          <div class="panel-head paper">
+            <span class="tile"><svg class="ic"><use href="#i-users"/></svg></span>
+            <div class="ph-text"><h3>الاجتماعات</h3><p>اجتماعات طاقم المدرسة والمعلمين وقراراتها.</p></div>
+            <button class="btn btn-gold" onclick="openMeetingForm()"><svg class="ic"><use href="#i-plus"/></svg>اجتماع جديد</button>
           </div>
-          <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:1rem;">اجتماعات طاقم المدرسة والمعلمين</p>
           <div id="meetingsList"></div>
         </div>
 
       </div><!-- /#schoolView -->
 
     </main>
+
+    <footer class="site-footer"><strong>بصمة</strong> – دعم التميز المدرسي · الإدارة العامة للتعليم بمكة المكرمة</footer>
   </div><!-- /#app -->
 
 
   <!-- مودال إضافة زيارة إشرافية -->
   <div id="visitModal" class="modal-backdrop" hidden>
     <div class="modal">
-      <h2>📋 إضافة زيارة إشرافية</h2>
+      <h2>إضافة زيارة إشرافية</h2>
       <div class="form-row">
         <label>نوع الزيارة</label>
         <select id="v-type">
@@ -990,7 +1017,7 @@
       <p id="visitError" class="error-msg" hidden></p>
       <div class="modal-actions">
         <button class="btn btn-secondary" onclick="closeModal('visitModal')">إلغاء</button>
-        <button class="btn btn-primary" onclick="saveVisit()">💾 حفظ الزيارة</button>
+        <button class="btn btn-primary" onclick="saveVisit()">حفظ الزيارة</button>
       </div>
     </div>
   </div>
@@ -998,7 +1025,7 @@
   <!-- مودال إضافة تقرير أسبوعي -->
   <div id="weeklyModal" class="modal-backdrop" hidden>
     <div class="modal">
-      <h2>📅 إضافة تقرير أسبوعي</h2>
+      <h2>إضافة تقرير أسبوعي</h2>
       <div class="form-row">
         <label>عنوان التقرير</label>
         <input type="text" id="wr-title" placeholder="مثال: تقرير الأسبوع الثالث — نوفمبر">
@@ -1018,7 +1045,7 @@
       <p id="weeklyError" class="error-msg" hidden></p>
       <div class="modal-actions">
         <button class="btn btn-secondary" onclick="closeModal('weeklyModal')">إلغاء</button>
-        <button class="btn btn-primary" onclick="saveWeekly()">💾 حفظ التقرير</button>
+        <button class="btn btn-primary" onclick="saveWeekly()">حفظ التقرير</button>
       </div>
     </div>
   </div>
@@ -1026,7 +1053,7 @@
   <!-- مودال إضافة تقرير برنامج -->
   <div id="programModal" class="modal-backdrop" hidden>
     <div class="modal">
-      <h2>📊 إضافة تقرير برنامج / مبادرة</h2>
+      <h2>إضافة تقرير برنامج / مبادرة</h2>
       <div class="form-row">
         <label>اسم البرنامج / المبادرة</label>
         <input type="text" id="pr-title" placeholder="مثال: برنامج القراءة، مبادرة منافسون…">
@@ -1046,7 +1073,7 @@
       <p id="programError" class="error-msg" hidden></p>
       <div class="modal-actions">
         <button class="btn btn-secondary" onclick="closeModal('programModal')">إلغاء</button>
-        <button class="btn btn-primary" onclick="saveProgram()">💾 حفظ التقرير</button>
+        <button class="btn btn-primary" onclick="saveProgram()">حفظ التقرير</button>
       </div>
     </div>
   </div>
@@ -1054,7 +1081,7 @@
   <!-- مودال مبادرة المدرسة -->
   <div id="initiativeModal" class="modal-backdrop" hidden>
     <div class="modal">
-      <h2 style="color:#7c3aed;">✨ إضافة مبادرة جديدة</h2>
+      <h2>إضافة مبادرة جديدة</h2>
       <div class="form-row">
         <label>عنوان المبادرة <span style="color:red">*</span></label>
         <input type="text" id="in-title" placeholder="مثال: مبادرة القراءة الذكية">
@@ -1075,7 +1102,7 @@
       <p id="initiativeError" class="error-msg" hidden></p>
       <div class="modal-actions">
         <button class="btn btn-secondary" onclick="closeModal('initiativeModal')">إلغاء</button>
-        <button class="btn btn-primary" onclick="saveInitiative()">💾 حفظ المبادرة</button>
+        <button class="btn btn-primary" onclick="saveInitiative()">حفظ المبادرة</button>
       </div>
     </div>
   </div>
@@ -1083,7 +1110,7 @@
   <!-- مودال اجتماع -->
   <div id="meetingModal" class="modal-backdrop" hidden>
     <div class="modal">
-      <h2 style="color:#e11d48;">👥 إضافة اجتماع جديد</h2>
+      <h2>إضافة اجتماع جديد</h2>
       <div class="form-row">
         <label>عنوان الاجتماع <span style="color:red">*</span></label>
         <input type="text" id="mt-title" placeholder="مثال: اجتماع المعلمين — الفصل الأول">
@@ -1107,7 +1134,7 @@
       <p id="meetingError" class="error-msg" hidden></p>
       <div class="modal-actions">
         <button class="btn btn-secondary" onclick="closeModal('meetingModal')">إلغاء</button>
-        <button class="btn btn-primary" onclick="saveMeeting()">💾 حفظ الاجتماع</button>
+        <button class="btn btn-primary" onclick="saveMeeting()">حفظ الاجتماع</button>
       </div>
     </div>
   </div>
@@ -1115,7 +1142,7 @@
   <!-- مودال درس تطبيقي -->
   <div id="lessonModal" class="modal-backdrop" hidden>
     <div class="modal">
-      <h2 style="color:#0891b2;">🎓 إضافة درس تطبيقي</h2>
+      <h2>إضافة درس تطبيقي</h2>
       <div class="form-row">
         <label>عنوان الدرس <span style="color:red">*</span></label>
         <input type="text" id="ls-title" placeholder="مثال: درس تطبيقي في الكسور العشرية">
@@ -1139,7 +1166,7 @@
       <p id="lessonError" class="error-msg" hidden></p>
       <div class="modal-actions">
         <button class="btn btn-secondary" onclick="closeModal('lessonModal')">إلغاء</button>
-        <button class="btn btn-primary" onclick="saveLesson()">💾 حفظ الدرس</button>
+        <button class="btn btn-primary" onclick="saveLesson()">حفظ الدرس</button>
       </div>
     </div>
   </div>
@@ -1147,7 +1174,7 @@
   <!-- مودال إضافة ملاحظة مشرف على خطة التحسين -->
   <div id="noteModal" class="modal-backdrop" hidden>
     <div class="modal">
-      <h2>📝 ملاحظة المشرف على خطة التحسين</h2>
+      <h2>ملاحظة المشرف على خطة التحسين</h2>
       <div class="form-row">
         <label>عنوان خطة التحسين المرتبطة</label>
         <input id="note-plan" type="text" placeholder="مثال: خطة تحسين نتائج الرياضيات">
@@ -1315,7 +1342,7 @@
       try {
         const schools = await SESSION.apiCall('schools');
         if (!schools.length) {
-          grid.innerHTML = '<div class="empty-state"><div class="icon">🏫</div><p>لا توجد مدارس بعد. أضف مدرسة للبدء.</p></div>';
+          grid.innerHTML = '<div class="empty-state"><div class="icon"><svg class="ic"><use href="#i-school"/></svg></div><p>لا توجد مدارس بعد. أضف مدرسة للبدء.</p></div>';
           return;
         }
         grid.innerHTML = '';
@@ -1323,12 +1350,19 @@
           const card = document.createElement('div');
           card.className = 'school-card';
           card.innerHTML = `
-            <h3>${esc(s.name)}</h3>
-            <div class="meta">
-              <div>الرقم الوزاري: ${esc(s.ministerial_number || '—')}</div>
-              <div>${esc(s.school_level || '')} ${esc(s.education_office || '')}</div>
+            <div class="sc-top">
+              <span class="tile"><svg class="ic"><use href="#i-school"/></svg></span>
+              <div>
+                <div class="sc-label">مدرسة</div>
+                <h3>${esc(s.name)}</h3>
+              </div>
             </div>
-            <button class="open-btn" onclick="openSchool('${s.id}')">فتح سجل المدرسة ←</button>
+            <div class="meta">
+              <span class="chip"><svg class="ic"><use href="#i-hash"/></svg>${esc(s.ministerial_number || '—')}</span>
+              ${s.school_level ? `<span class="chip">${esc(s.school_level)}</span>` : ''}
+              ${s.education_office ? `<span class="chip">${esc(s.education_office)}</span>` : ''}
+            </div>
+            <button class="open-btn" onclick="openSchool('${s.id}')">فتح سجل المدرسة <svg class="ic"><use href="#i-arrow"/></svg></button>
           `;
           grid.appendChild(card);
         });
@@ -1524,7 +1558,7 @@
         const data = await SESSION.apiCall(endpoint);
         const list = Array.isArray(data) ? data : (data.data || []);
         if (!list.length) {
-          container.innerHTML = '<div class="empty-state"><div class="icon">📂</div><p>لا توجد سجلات بعد.</p></div>';
+          container.innerHTML = '<div class="empty-state"><div class="icon"><svg class="ic"><use href="#i-folder"/></svg></div><p>لا توجد سجلات بعد.</p></div>';
           return;
         }
         container.innerHTML = '';
@@ -1584,16 +1618,15 @@
     function renderInitiative(r) {
       const card = document.createElement('div');
       card.className = 'report-card';
-      card.style.borderRight = '4px solid #7c3aed';
       const summary = r.summary || (r.title ? 'مبادرة لـ' + r.title + ' تهدف إلى تطوير العمل المدرسي.' : '');
       card.innerHTML = `
         <div class="actions">
           <button class="btn-del" onclick="deleteInitiative('${r.id}')">حذف</button>
         </div>
-        <h4 style="color:#7c3aed;">✨ ${esc(r.title || 'مبادرة')}</h4>
+        <h4>${esc(r.title || 'مبادرة')}</h4>
         <div class="date">📅 ${esc(r.period || r.created_at || '')}  ${r.location ? '· 📍 ' + esc(r.location) : ''}</div>
         <p style="margin-top:.5rem;font-size:.85rem;">${esc(summary)}</p>
-        ${r.pdf_url ? `<a href="${esc(r.pdf_url)}" target="_blank" style="display:inline-block;margin-top:.6rem;padding:.4rem .9rem;background:#ede9fe;color:#7c3aed;border-radius:7px;font-size:.82rem;font-weight:600;text-decoration:none;">📎 فتح ملف PDF</a>` : ''}
+        ${r.pdf_url ? `<a href="${esc(r.pdf_url)}" target="_blank" style="display:inline-block;margin-top:.6rem;padding:.4rem .9rem;background:#ede9fe;color:#7c3aed;border-radius:7px;font-size:.82rem;font-weight:600;text-decoration:none;"><svg class="ic"><use href="#i-link"/></svg>فتح ملف PDF</a>` : ''}
       `;
       return card;
     }
@@ -1647,12 +1680,11 @@
     function renderMeeting(r) {
       const card = document.createElement('div');
       card.className = 'report-card';
-      card.style.borderRight = '4px solid #e11d48';
       card.innerHTML = `
         <div class="actions">
           <button class="btn-del" onclick="deleteMeeting('${r.id}')">حذف</button>
         </div>
-        <h4 style="color:#e11d48;">👥 ${esc(r.title || 'اجتماع')}</h4>
+        <h4>${esc(r.title || 'اجتماع')}</h4>
         <div class="date">📅 ${esc(r.meeting_date || r.created_at || '')}  ${r.attendees ? '· 👤 ' + esc(r.attendees) : ''}</div>
         <p style="margin-top:.5rem;font-size:.85rem;white-space:pre-wrap;">${esc(r.agenda || '')}</p>
         ${r.decisions ? `<div style="margin-top:.6rem;padding:.6rem;background:#fff1f2;border-radius:7px;font-size:.83rem;"><strong>القرارات:</strong><br>${esc(r.decisions)}</div>` : ''}
@@ -1707,12 +1739,11 @@
     function renderLesson(r) {
       const card = document.createElement('div');
       card.className = 'report-card';
-      card.style.borderRight = '4px solid #0891b2';
       card.innerHTML = `
         <div class="actions">
           <button class="btn-del" onclick="deleteLesson('${r.id}')">حذف</button>
         </div>
-        <h4 style="color:#0891b2;">🎓 ${esc(r.title || 'درس تطبيقي')}</h4>
+        <h4>${esc(r.title || 'درس تطبيقي')}</h4>
         <div class="date">📅 ${esc(r.lesson_date || r.created_at || '')}  ${r.teacher ? '· 👤 ' + esc(r.teacher) : ''} ${r.subject ? '· 📚 ' + esc(r.subject) : ''}</div>
         <p style="margin-top:.5rem;font-size:.85rem;white-space:pre-wrap;">${esc(r.notes || '')}</p>
       `;
