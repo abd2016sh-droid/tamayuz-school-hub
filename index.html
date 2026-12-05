@@ -285,6 +285,95 @@
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
+    /* ═══ شبكة بطاقات أقسام المدرسة ═══ */
+    .sections-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.3rem;
+      margin: 1.5rem 0;
+    }
+    .section-card {
+      background: white;
+      border: 2px solid transparent;
+      border-radius: 18px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all .25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .section-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--card-bg, #f9fafb);
+      opacity: .6;
+      z-index: 0;
+    }
+    .section-card > * { position: relative; z-index: 1; }
+    .section-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(0,0,0,.08);
+      border-color: var(--card-color, var(--primary));
+    }
+    .section-card .sc-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      background: var(--card-color, var(--primary));
+      color: white;
+      font-size: 1.7rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,.1);
+    }
+    .section-card h3 {
+      color: var(--card-color, var(--primary));
+      font-size: 1.1rem;
+      margin-bottom: .5rem;
+      font-weight: 700;
+    }
+    .section-card .sc-sub {
+      font-size: .78rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      line-height: 1.5;
+    }
+    .section-card .sc-link {
+      font-size: .82rem;
+      color: var(--card-color, var(--primary));
+      font-weight: 600;
+    }
+
+    /* ألوان البطاقات */
+    .sc-blue   { --card-color: #2563eb; --card-bg: #dbeafe; }
+    .sc-amber  { --card-color: #d97706; --card-bg: #fef3c7; }
+    .sc-green  { --card-color: #059669; --card-bg: #d1fae5; }
+    .sc-purple { --card-color: #7c3aed; --card-bg: #ede9fe; }
+    .sc-pink   { --card-color: #db2777; --card-bg: #fce7f3; }
+    .sc-teal   { --card-color: #0891b2; --card-bg: #cffafe; }
+    .sc-rose   { --card-color: #e11d48; --card-bg: #ffe4e6; }
+
+    /* زر الرجوع لشبكة الأقسام */
+    .back-to-sections {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .5rem 1rem;
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: .85rem;
+      cursor: pointer;
+      margin-bottom: 1.2rem;
+      transition: all .2s;
+    }
+    .back-to-sections:hover { background: var(--primary); color: white; border-color: var(--primary); }
+
     /* مؤشر التحميل */
     .loading {
       display: flex;
@@ -725,15 +814,62 @@
           </div>
         </div>
 
-        <div class="tabs">
-          <button class="tab-btn active" onclick="switchTab('profile')">🏫 بيانات المدرسة</button>
-          <button class="tab-btn" onclick="switchTab('visits')">📋 الزيارات الإشرافية</button>
-          <button class="tab-btn" onclick="switchTab('weekly')">📅 التقارير الأسبوعية</button>
-          <button class="tab-btn" onclick="switchTab('programs')">📊 تقارير البرامج</button>
-          <button class="tab-btn" onclick="switchTab('domains')">🗂 الميادين الإشرافية</button>
-          <button class="tab-btn" onclick="switchTab('workspace')">💼 مساحة العمل</button>
-          <button class="tab-btn" onclick="switchTab('improvement')">📝 ملاحظات على خطط التحسين</button>
+        <!-- شبكة الأقسام (الصفحة الرئيسية للمدرسة) -->
+        <div id="sectionsGrid" class="sections-grid">
+          <div class="section-card sc-blue" onclick="openSection('profile')">
+            <div class="sc-icon">🏫</div>
+            <h3>البيانات الأساسية</h3>
+            <div class="sc-sub">المعلومات العامة والحقول المشتركة للمدرسة</div>
+            <div class="sc-link">الدخول إلى القسم ←</div>
+          </div>
+
+          <div class="section-card sc-amber" onclick="openExternalBasmah()">
+            <div class="sc-icon">🏠</div>
+            <h3>بصمة المدرسة المتكاملة</h3>
+            <div class="sc-sub">صفحة المدرسة في موقع بصمة للمدارس</div>
+            <div class="sc-link">فتح الموقع ↗</div>
+          </div>
+
+          <div class="section-card sc-green" onclick="openSection('calendar')">
+            <div class="sc-icon">📅</div>
+            <h3>التقويم</h3>
+            <div class="sc-sub">التقويم الداخلي والخارجي للمدرسة</div>
+            <div class="sc-link">الدخول إلى القسم ←</div>
+          </div>
+
+          <div class="section-card sc-teal" onclick="openSection('improvement')">
+            <div class="sc-icon">📈</div>
+            <h3>متابعة خطة التحسين</h3>
+            <div class="sc-sub">مراجعة الخطة وتقديم تغذية راجعة</div>
+            <div class="sc-link">الدخول إلى القسم ←</div>
+          </div>
+
+          <div class="section-card sc-purple" onclick="openSection('initiatives')">
+            <div class="sc-icon">✨</div>
+            <h3>مبادرات المدرسة</h3>
+            <div class="sc-sub">أعمال ومبادرات المدرسة مع ملفات PDF</div>
+            <div class="sc-link">الدخول إلى القسم ←</div>
+          </div>
+
+          <div class="section-card sc-pink" onclick="openSection('reports')">
+            <div class="sc-icon">📋</div>
+            <h3>التقارير</h3>
+            <div class="sc-sub">زيارات المعلمين والدروس التطبيقية</div>
+            <div class="sc-link">الدخول إلى القسم ←</div>
+          </div>
+
+          <div class="section-card sc-rose" onclick="openSection('meetings')">
+            <div class="sc-icon">👥</div>
+            <h3>الاجتماعات</h3>
+            <div class="sc-sub">اجتماعات طاقم المدرسة والمعلمين</div>
+            <div class="sc-link">الدخول إلى القسم ←</div>
+          </div>
         </div>
+
+        <!-- زر الرجوع للشبكة -->
+        <button id="backToSections" class="back-to-sections" hidden onclick="showSectionsGrid()">
+          ← العودة إلى أقسام المدرسة
+        </button>
 
         <!-- تبويب: بيانات المدرسة -->
         <div id="tab-profile" class="tab-panel active">
@@ -748,57 +884,71 @@
           </div>
         </div>
 
-        <!-- تبويب: الزيارات -->
-        <div id="tab-visits" class="tab-panel">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem;">
-            <h3 style="color:var(--primary);">سجل الزيارات الإشرافية</h3>
-            <button class="btn btn-primary" onclick="openVisitForm()">+ زيارة جديدة</button>
+        <!-- قسم: التقويم -->
+        <div id="tab-calendar" class="tab-panel">
+          <div style="margin-bottom:1rem;">
+            <h3 style="color:#059669;margin-bottom:.5rem;">📅 تقويم المدرسة</h3>
+            <p style="font-size:.85rem;color:var(--text-muted);">التقويم الخارجي والداخلي</p>
           </div>
-          <div id="visitsList"></div>
-        </div>
-
-        <!-- تبويب: التقارير الأسبوعية -->
-        <div id="tab-weekly" class="tab-panel">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem;">
-            <h3 style="color:var(--primary);">التقارير الأسبوعية</h3>
-            <button class="btn btn-primary" onclick="openWeeklyForm()">+ تقرير جديد</button>
-          </div>
-          <div id="weeklyList"></div>
-        </div>
-
-        <!-- تبويب: تقارير البرامج -->
-        <div id="tab-programs" class="tab-panel">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem;">
-            <h3 style="color:var(--primary);">تقارير البرامج والمبادرات</h3>
-            <button class="btn btn-primary" onclick="openProgramForm()">+ تقرير جديد</button>
-          </div>
-          <div id="programsList"></div>
-        </div>
-
-        <!-- تبويب: الميادين الإشرافية -->
-        <div id="tab-domains" class="tab-panel">
-          <div id="domainsContent"></div>
-        </div>
-
-        <!-- تبويب: مساحة العمل -->
-        <div id="tab-workspace" class="tab-panel">
-          <div class="report-card">
-            <h4>مساحة عمل المشرف</h4>
-            <p style="font-size:.85rem;color:var(--text-muted);margin:.5rem 0 1rem;">مذكرات وملاحظات خاصة بالمشرف لهذه المدرسة</p>
-            <textarea id="workspaceNotes" style="width:100%;height:200px;padding:.7rem;border:1.5px solid var(--border);border-radius:7px;font-size:.9rem;resize:vertical;" placeholder="أدخل ملاحظاتك هنا…"></textarea>
-            <div style="margin-top:.7rem;text-align:left;">
-              <button class="btn btn-primary" onclick="saveWorkspace()">💾 حفظ</button>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;">
+            <div class="report-card" style="border-right:4px solid #059669;">
+              <h4 style="color:#059669;">📆 التقويم الخارجي</h4>
+              <p style="font-size:.85rem;color:var(--text-muted);margin:.5rem 0 1rem;">المناسبات والأحداث من موقع بصمة للمدارس</p>
+              <button class="btn btn-primary" onclick="openExternalCalendar()">فتح التقويم الخارجي ↗</button>
+            </div>
+            <div class="report-card" style="border-right:4px solid #0891b2;">
+              <h4 style="color:#0891b2;">📝 التقويم الداخلي</h4>
+              <p style="font-size:.85rem;color:var(--text-muted);margin:.5rem 0 1rem;">أحداث وزيارات خاصة بالمشرف</p>
+              <button class="btn btn-primary" onclick="alert('سيضاف قريباً — تحت التطوير')">إدارة التقويم الداخلي</button>
             </div>
           </div>
         </div>
 
-        <!-- تبويب: ملاحظات المشرف -->
+        <!-- قسم: متابعة خطة التحسين -->
         <div id="tab-improvement" class="tab-panel">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem;">
-            <h3 style="color:var(--primary);">ملاحظات المشرف على خطط التحسين</h3>
-            <button class="btn btn-primary" onclick="openImprovementForm()">+ ملاحظة جديدة</button>
+            <h3 style="color:#0891b2;">📈 متابعة خطة التحسين</h3>
+            <button class="btn btn-primary" onclick="openImprovementForm()">+ تغذية راجعة</button>
           </div>
+          <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:1rem;">مراجعات وتغذية راجعة على خطة تحسين المدرسة</p>
           <div id="improvementList"></div>
+        </div>
+
+        <!-- قسم: مبادرات المدرسة -->
+        <div id="tab-initiatives" class="tab-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem;">
+            <h3 style="color:#7c3aed;">✨ مبادرات وأعمال المدرسة</h3>
+            <button class="btn btn-primary" onclick="openInitiativeForm()">+ مبادرة جديدة</button>
+          </div>
+          <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:1rem;">أعمال المدرسة الموثّقة مع ملفات PDF</p>
+          <div id="initiativesList"></div>
+        </div>
+
+        <!-- قسم: التقارير (زيارات المعلمين + الدروس التطبيقية) -->
+        <div id="tab-reports" class="tab-panel">
+          <div style="margin-bottom:1rem;">
+            <h3 style="color:#db2777;">📋 التقارير</h3>
+            <p style="font-size:.85rem;color:var(--text-muted);">زيارات المعلمين والدروس التطبيقية</p>
+          </div>
+          <div style="display:flex;gap:.5rem;margin-bottom:1rem;flex-wrap:wrap;">
+            <button class="tab-btn active" id="rpt-tab-visits" onclick="switchReportType('visits')">📋 زيارات المعلمين</button>
+            <button class="tab-btn" id="rpt-tab-lessons" onclick="switchReportType('lessons')">🎓 الدروس التطبيقية</button>
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-bottom:.8rem;">
+            <button class="btn btn-primary" id="rpt-add-btn" onclick="openVisitForm()">+ زيارة جديدة</button>
+          </div>
+          <div id="visitsList"></div>
+          <div id="lessonsList" hidden></div>
+        </div>
+
+        <!-- قسم: الاجتماعات -->
+        <div id="tab-meetings" class="tab-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem;">
+            <h3 style="color:#e11d48;">👥 الاجتماعات</h3>
+            <button class="btn btn-primary" onclick="openMeetingForm()">+ اجتماع جديد</button>
+          </div>
+          <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:1rem;">اجتماعات طاقم المدرسة والمعلمين</p>
+          <div id="meetingsList"></div>
         </div>
 
       </div><!-- /#schoolView -->
@@ -897,6 +1047,99 @@
       <div class="modal-actions">
         <button class="btn btn-secondary" onclick="closeModal('programModal')">إلغاء</button>
         <button class="btn btn-primary" onclick="saveProgram()">💾 حفظ التقرير</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال مبادرة المدرسة -->
+  <div id="initiativeModal" class="modal-backdrop" hidden>
+    <div class="modal">
+      <h2 style="color:#7c3aed;">✨ إضافة مبادرة جديدة</h2>
+      <div class="form-row">
+        <label>عنوان المبادرة <span style="color:red">*</span></label>
+        <input type="text" id="in-title" placeholder="مثال: مبادرة القراءة الذكية">
+      </div>
+      <div class="form-row">
+        <label>التاريخ</label>
+        <input type="date" id="in-period">
+      </div>
+      <div class="form-row">
+        <label>المكان</label>
+        <input type="text" id="in-location" placeholder="مثال: قاعة الاجتماعات، الملعب، الفصول">
+      </div>
+      <div class="form-row">
+        <label>رابط PDF للمبادرة</label>
+        <input type="url" id="in-pdf" placeholder="https://… (رابط من Google Drive أو مصدر آخر)">
+      </div>
+      <p style="font-size:.78rem;color:var(--text-muted);margin:.3rem 0;">💡 سيتم توليد تلخيص عام للمبادرة تلقائياً من البيانات المدخلة.</p>
+      <p id="initiativeError" class="error-msg" hidden></p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeModal('initiativeModal')">إلغاء</button>
+        <button class="btn btn-primary" onclick="saveInitiative()">💾 حفظ المبادرة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال اجتماع -->
+  <div id="meetingModal" class="modal-backdrop" hidden>
+    <div class="modal">
+      <h2 style="color:#e11d48;">👥 إضافة اجتماع جديد</h2>
+      <div class="form-row">
+        <label>عنوان الاجتماع <span style="color:red">*</span></label>
+        <input type="text" id="mt-title" placeholder="مثال: اجتماع المعلمين — الفصل الأول">
+      </div>
+      <div class="form-row">
+        <label>تاريخ الاجتماع</label>
+        <input type="date" id="mt-date">
+      </div>
+      <div class="form-row">
+        <label>الحاضرون</label>
+        <input type="text" id="mt-attendees" placeholder="مثال: مدير المدرسة، 12 معلماً">
+      </div>
+      <div class="form-row">
+        <label>جدول الأعمال <span style="color:red">*</span></label>
+        <textarea id="mt-agenda" rows="4" placeholder="أبرز النقاط التي نوقشت…"></textarea>
+      </div>
+      <div class="form-row">
+        <label>القرارات والتوصيات</label>
+        <textarea id="mt-decisions" rows="3" placeholder="القرارات المتخذة والمهام الموكلة…"></textarea>
+      </div>
+      <p id="meetingError" class="error-msg" hidden></p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeModal('meetingModal')">إلغاء</button>
+        <button class="btn btn-primary" onclick="saveMeeting()">💾 حفظ الاجتماع</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال درس تطبيقي -->
+  <div id="lessonModal" class="modal-backdrop" hidden>
+    <div class="modal">
+      <h2 style="color:#0891b2;">🎓 إضافة درس تطبيقي</h2>
+      <div class="form-row">
+        <label>عنوان الدرس <span style="color:red">*</span></label>
+        <input type="text" id="ls-title" placeholder="مثال: درس تطبيقي في الكسور العشرية">
+      </div>
+      <div class="form-row">
+        <label>تاريخ الدرس</label>
+        <input type="date" id="ls-date">
+      </div>
+      <div class="form-row">
+        <label>المعلم</label>
+        <input type="text" id="ls-teacher" placeholder="اسم المعلم">
+      </div>
+      <div class="form-row">
+        <label>المادة</label>
+        <input type="text" id="ls-subject" placeholder="مثال: الرياضيات، العلوم، اللغة العربية">
+      </div>
+      <div class="form-row">
+        <label>ملاحظات الدرس</label>
+        <textarea id="ls-notes" rows="4" placeholder="أبرز نقاط الدرس والتوصيات…"></textarea>
+      </div>
+      <p id="lessonError" class="error-msg" hidden></p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeModal('lessonModal')">إلغاء</button>
+        <button class="btn btn-primary" onclick="saveLesson()">💾 حفظ الدرس</button>
       </div>
     </div>
   </div>
@@ -1143,7 +1386,7 @@
         ].filter(Boolean).join(' · ');
 
         renderSharedFields(data);
-        switchTab('profile');
+        showSectionsGrid();
       } catch (e) {
         alert('تعذر تحميل بيانات المدرسة: ' + e.message);
       }
@@ -1203,31 +1446,72 @@
     // ═══════════════════════════════════════════════════════
     //  تبويبات
     // ═══════════════════════════════════════════════════════
-    function switchTab(name) {
-      document.querySelectorAll('.tab-btn').forEach((b, i) => {
-        const panels = ['profile','visits','weekly','programs','domains','workspace','improvement'];
-        b.classList.toggle('active', panels[i] === name);
-      });
+    // ═══ النظام الجديد: شبكة الأقسام ═══
+    function showSectionsGrid() {
+      document.getElementById('sectionsGrid').hidden = false;
+      document.getElementById('backToSections').hidden = true;
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      const panel = document.getElementById('tab-' + name);
+    }
+
+    function openSection(section) {
+      document.getElementById('sectionsGrid').hidden = true;
+      document.getElementById('backToSections').hidden = false;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      const panel = document.getElementById('tab-' + section);
       if (panel) {
         panel.classList.add('active');
-        loadTabContent(name);
+        loadSectionContent(section);
       }
     }
 
-    function loadTabContent(tab) {
+    function openExternalBasmah() {
+      if (!currentSchool) return;
+      // إفتح رابط موقع بصمة للمدارس في تبويب جديد
+      const base = 'https://abd2016sh-droid.github.io/basmah-school/basmah/admin';
+      window.open(base, '_blank');
+    }
+
+    function openExternalCalendar() {
+      const base = 'https://abd2016sh-droid.github.io/basmah-school/basmah/admin';
+      window.open(base, '_blank');
+    }
+
+    function loadSectionContent(section) {
       if (!currentSchool) return;
       const id = currentSchool.id;
-      switch(tab) {
-        case 'visits':   loadReports('supervisory_records/' + id + '/visits', 'visitsList', renderVisit); break;
-        case 'weekly':   loadReports('weekly-reports/' + id, 'weeklyList', renderWeekly); break;
-        case 'programs': loadReports('program-reports/' + id, 'programsList', renderProgram); break;
-        case 'domains':  loadDomains(id); break;
-        case 'workspace': loadWorkspace(id); break;
-        case 'improvement': loadReports('improvement-notes?school_id=' + id, 'improvementList', renderNote); break;
+      switch(section) {
+        case 'profile':      renderSharedFields(currentSchool); break;
+        case 'calendar':     break; // روابط خارجية فقط
+        case 'improvement':  loadReports('improvement-notes?school_id=' + id, 'improvementList', renderNote); break;
+        case 'initiatives':  loadReports('initiatives/' + id, 'initiativesList', renderInitiative); break;
+        case 'reports':      currentReportType = 'visits'; switchReportType('visits'); break;
+        case 'meetings':     loadReports('meetings/' + id, 'meetingsList', renderMeeting); break;
       }
     }
+
+    // تبديل بين زيارات المعلمين والدروس التطبيقية داخل قسم التقارير
+    let currentReportType = 'visits';
+    function switchReportType(type) {
+      currentReportType = type;
+      document.getElementById('rpt-tab-visits').classList.toggle('active', type === 'visits');
+      document.getElementById('rpt-tab-lessons').classList.toggle('active', type === 'lessons');
+      document.getElementById('visitsList').hidden = type !== 'visits';
+      document.getElementById('lessonsList').hidden = type !== 'lessons';
+      const btn = document.getElementById('rpt-add-btn');
+      if (type === 'visits') {
+        btn.textContent = '+ زيارة جديدة';
+        btn.onclick = openVisitForm;
+        loadReports('supervisory_records/' + currentSchool.id + '/visits', 'visitsList', renderVisit);
+      } else {
+        btn.textContent = '+ درس تطبيقي جديد';
+        btn.onclick = openLessonForm;
+        loadReports('lessons/' + currentSchool.id, 'lessonsList', renderLesson);
+      }
+    }
+
+    // التوافق مع الكود القديم
+    function switchTab(name) { openSection(name); }
+    function loadTabContent(name) { loadSectionContent(name); }
 
     // ═══════════════════════════════════════════════════════
     //  تحميل عام للتقارير
@@ -1293,6 +1577,187 @@
     }
 
     function renderImprovement(r) { return renderNote(r); }
+
+    // ═══════════════════════════════════════════════════════
+    //  مبادرات المدرسة
+    // ═══════════════════════════════════════════════════════
+    function renderInitiative(r) {
+      const card = document.createElement('div');
+      card.className = 'report-card';
+      card.style.borderRight = '4px solid #7c3aed';
+      const summary = r.summary || (r.title ? 'مبادرة لـ' + r.title + ' تهدف إلى تطوير العمل المدرسي.' : '');
+      card.innerHTML = `
+        <div class="actions">
+          <button class="btn-del" onclick="deleteInitiative('${r.id}')">حذف</button>
+        </div>
+        <h4 style="color:#7c3aed;">✨ ${esc(r.title || 'مبادرة')}</h4>
+        <div class="date">📅 ${esc(r.period || r.created_at || '')}  ${r.location ? '· 📍 ' + esc(r.location) : ''}</div>
+        <p style="margin-top:.5rem;font-size:.85rem;">${esc(summary)}</p>
+        ${r.pdf_url ? `<a href="${esc(r.pdf_url)}" target="_blank" style="display:inline-block;margin-top:.6rem;padding:.4rem .9rem;background:#ede9fe;color:#7c3aed;border-radius:7px;font-size:.82rem;font-weight:600;text-decoration:none;">📎 فتح ملف PDF</a>` : ''}
+      `;
+      return card;
+    }
+
+    function openInitiativeForm() {
+      if (!currentSchool) return;
+      document.getElementById('in-title').value = '';
+      document.getElementById('in-period').value = new Date().toISOString().split('T')[0];
+      document.getElementById('in-location').value = '';
+      document.getElementById('in-pdf').value = '';
+      document.getElementById('initiativeError').hidden = true;
+      document.getElementById('initiativeModal').hidden = false;
+    }
+
+    async function saveInitiative() {
+      const errEl = document.getElementById('initiativeError');
+      errEl.hidden = true;
+      const title = document.getElementById('in-title').value.trim();
+      if (!title) { errEl.textContent = 'العنوان مطلوب'; errEl.hidden = false; return; }
+      // تلخيص آلي بسيط — عنوان + مكان + تاريخ
+      const period = document.getElementById('in-period').value;
+      const location = document.getElementById('in-location').value.trim();
+      const summary = 'مبادرة بعنوان "' + title + '"' + (location ? ' نُفّذت في ' + location : '') + (period ? ' بتاريخ ' + period : '') + '، تهدف إلى تطوير العمل المدرسي وإثراء الأنشطة التربوية.';
+      const body = {
+        title,
+        period,
+        summary,
+        recommendations: location, // إعادة استخدام الحقل كمكان
+        pdf_url: document.getElementById('in-pdf').value.trim(),
+      };
+      try {
+        await SESSION.apiCall('initiatives/' + currentSchool.id, { method: 'POST', body: JSON.stringify(body) });
+        closeModal('initiativeModal');
+        loadSectionContent('initiatives');
+        showSaved();
+      } catch (e) { errEl.textContent = e.message; errEl.hidden = false; }
+    }
+
+    async function deleteInitiative(id) {
+      if (!confirm('حذف هذه المبادرة؟')) return;
+      try {
+        await SESSION.apiCall('initiatives/' + currentSchool.id + '/' + id, { method: 'DELETE' });
+        loadSectionContent('initiatives');
+        showSaved();
+      } catch (e) { alert(e.message); }
+    }
+
+    // ═══════════════════════════════════════════════════════
+    //  الاجتماعات
+    // ═══════════════════════════════════════════════════════
+    function renderMeeting(r) {
+      const card = document.createElement('div');
+      card.className = 'report-card';
+      card.style.borderRight = '4px solid #e11d48';
+      card.innerHTML = `
+        <div class="actions">
+          <button class="btn-del" onclick="deleteMeeting('${r.id}')">حذف</button>
+        </div>
+        <h4 style="color:#e11d48;">👥 ${esc(r.title || 'اجتماع')}</h4>
+        <div class="date">📅 ${esc(r.meeting_date || r.created_at || '')}  ${r.attendees ? '· 👤 ' + esc(r.attendees) : ''}</div>
+        <p style="margin-top:.5rem;font-size:.85rem;white-space:pre-wrap;">${esc(r.agenda || '')}</p>
+        ${r.decisions ? `<div style="margin-top:.6rem;padding:.6rem;background:#fff1f2;border-radius:7px;font-size:.83rem;"><strong>القرارات:</strong><br>${esc(r.decisions)}</div>` : ''}
+      `;
+      return card;
+    }
+
+    function openMeetingForm() {
+      if (!currentSchool) return;
+      document.getElementById('mt-title').value = '';
+      document.getElementById('mt-date').value = new Date().toISOString().split('T')[0];
+      document.getElementById('mt-attendees').value = '';
+      document.getElementById('mt-agenda').value = '';
+      document.getElementById('mt-decisions').value = '';
+      document.getElementById('meetingError').hidden = true;
+      document.getElementById('meetingModal').hidden = false;
+    }
+
+    async function saveMeeting() {
+      const errEl = document.getElementById('meetingError');
+      errEl.hidden = true;
+      const title = document.getElementById('mt-title').value.trim();
+      const agenda = document.getElementById('mt-agenda').value.trim();
+      if (!title || !agenda) { errEl.textContent = 'العنوان وجدول الأعمال مطلوبان'; errEl.hidden = false; return; }
+      const body = {
+        title,
+        meeting_date: document.getElementById('mt-date').value,
+        attendees: document.getElementById('mt-attendees').value.trim(),
+        agenda,
+        decisions: document.getElementById('mt-decisions').value.trim(),
+      };
+      try {
+        await SESSION.apiCall('meetings/' + currentSchool.id, { method: 'POST', body: JSON.stringify(body) });
+        closeModal('meetingModal');
+        loadSectionContent('meetings');
+        showSaved();
+      } catch (e) { errEl.textContent = e.message; errEl.hidden = false; }
+    }
+
+    async function deleteMeeting(id) {
+      if (!confirm('حذف هذا الاجتماع؟')) return;
+      try {
+        await SESSION.apiCall('meetings/' + currentSchool.id + '/' + id, { method: 'DELETE' });
+        loadSectionContent('meetings');
+        showSaved();
+      } catch (e) { alert(e.message); }
+    }
+
+    // ═══════════════════════════════════════════════════════
+    //  الدروس التطبيقية
+    // ═══════════════════════════════════════════════════════
+    function renderLesson(r) {
+      const card = document.createElement('div');
+      card.className = 'report-card';
+      card.style.borderRight = '4px solid #0891b2';
+      card.innerHTML = `
+        <div class="actions">
+          <button class="btn-del" onclick="deleteLesson('${r.id}')">حذف</button>
+        </div>
+        <h4 style="color:#0891b2;">🎓 ${esc(r.title || 'درس تطبيقي')}</h4>
+        <div class="date">📅 ${esc(r.lesson_date || r.created_at || '')}  ${r.teacher ? '· 👤 ' + esc(r.teacher) : ''} ${r.subject ? '· 📚 ' + esc(r.subject) : ''}</div>
+        <p style="margin-top:.5rem;font-size:.85rem;white-space:pre-wrap;">${esc(r.notes || '')}</p>
+      `;
+      return card;
+    }
+
+    function openLessonForm() {
+      if (!currentSchool) return;
+      document.getElementById('ls-title').value = '';
+      document.getElementById('ls-date').value = new Date().toISOString().split('T')[0];
+      document.getElementById('ls-teacher').value = '';
+      document.getElementById('ls-subject').value = '';
+      document.getElementById('ls-notes').value = '';
+      document.getElementById('lessonError').hidden = true;
+      document.getElementById('lessonModal').hidden = false;
+    }
+
+    async function saveLesson() {
+      const errEl = document.getElementById('lessonError');
+      errEl.hidden = true;
+      const title = document.getElementById('ls-title').value.trim();
+      if (!title) { errEl.textContent = 'العنوان مطلوب'; errEl.hidden = false; return; }
+      const body = {
+        title,
+        lesson_date: document.getElementById('ls-date').value,
+        teacher: document.getElementById('ls-teacher').value.trim(),
+        subject: document.getElementById('ls-subject').value.trim(),
+        notes: document.getElementById('ls-notes').value.trim(),
+      };
+      try {
+        await SESSION.apiCall('lessons/' + currentSchool.id, { method: 'POST', body: JSON.stringify(body) });
+        closeModal('lessonModal');
+        switchReportType('lessons');
+        showSaved();
+      } catch (e) { errEl.textContent = e.message; errEl.hidden = false; }
+    }
+
+    async function deleteLesson(id) {
+      if (!confirm('حذف هذا الدرس؟')) return;
+      try {
+        await SESSION.apiCall('lessons/' + currentSchool.id + '/' + id, { method: 'DELETE' });
+        switchReportType('lessons');
+        showSaved();
+      } catch (e) { alert(e.message); }
+    }
 
     function renderNote(r) {
       const card = document.createElement('div');
