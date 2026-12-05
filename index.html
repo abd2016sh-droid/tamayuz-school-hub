@@ -1009,12 +1009,19 @@
     // ═══════════════════════════════════════════════════════
     //  الاستماع لحدث cloud-ready
     // ═══════════════════════════════════════════════════════
-    document.addEventListener('DOMContentLoaded', function () {
+    document.addEventListener('tamayuz-ready', function (e) {
       SESSION = window.__TAMAYUZ_SESSION__;
       document.getElementById('app').classList.add('active');
       document.getElementById('app').style.display = 'flex';
-      
-      if (SESSION.role === 'admin') loadSchools();
+
+      if (SESSION.role === 'admin') {
+        document.getElementById('adminBadge').hidden = false;
+        document.getElementById('topPagesNav').hidden = false;
+        showAdminView();
+      } else if (SESSION.role === 'school') {
+        document.getElementById('topPagesNav').hidden = true;
+        openSchool(SESSION.schoolId);
+      }
     });
 
     // ═══════════════════════════════════════════════════════

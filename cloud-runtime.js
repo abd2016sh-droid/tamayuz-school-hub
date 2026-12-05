@@ -178,15 +178,10 @@
       logout: logout,
     };
 
-    // إظهار الصفحة الرئيسية للمشرف، أو فتح مدرسة
-    if (currentRole === 'admin') {
-      document.getElementById('adminBadge').hidden = false;
-      document.getElementById('topPagesNav').hidden = false;
-      showHomeView();
-    } else if (currentRole === 'school') { 
-      document.getElementById('topPagesNav').hidden = true;
-      openSchool(currentSchoolId);
-    }
+    // إطلاق الحدث ليستجيب التطبيق بعد اكتمال المصادقة
+    document.dispatchEvent(new CustomEvent('tamayuz-ready', {
+      detail: { role: currentRole, schoolId: currentSchoolId }
+    }));
   }
 
   /* ── تسجيل الخروج ── */
