@@ -568,6 +568,52 @@
     }
     .site-footer strong { color: var(--gold-2); }
 
+
+    /* ═══ أدوات التحرير ═══ */
+    .edit-bar { display: flex; justify-content: flex-end; margin-bottom: 14px; }
+    .cv-toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cv-panel { padding: 22px 24px; margin-bottom: 22px; }
+    .cv-panel-head { text-align: center; margin-bottom: 18px; }
+    .cv-panel-head h3 { font-size: 1.25rem; font-weight: 800; color: var(--navy); }
+    .cv-panel-head p { color: var(--muted); font-size: .88rem; }
+    .cv-panel-head code { direction: rtl; background: var(--cream-2); padding: 1px 6px; border-radius: 6px; font-family: inherit; }
+    .cv-set-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 16px; }
+    .cv-set-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cv-photo-row { grid-column: span 2; }
+    .cv-photo-ctl { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .cv-photo-ctl input[type=file] { flex: 1; min-width: 200px; padding: 8px; }
+    .form-row input[type=color] { padding: 4px; height: 46px; cursor: pointer; }
+    .form-row small { color: var(--muted); font-weight: 500; }
+    .cv-panel-foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .cv-sub { font-weight: 800; color: var(--gold-ink); margin: 8px 0 12px; }
+    .sec-edit { border: 1px solid var(--line); background: #fff; border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+    .se-row { display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .se-row input, .se-row select, .sec-edit textarea {
+      min-height: 42px; padding: 8px 12px; border: 1.5px solid var(--line-2); border-radius: 10px; background: #fff;
+    }
+    .se-row input { flex: 2; min-width: 180px; font-weight: 700; }
+    .se-row select { flex: 1; min-width: 170px; }
+    .sec-edit textarea { width: 100%; min-height: 90px; resize: vertical; line-height: 1.7; }
+    .se-row input:focus, .se-row select:focus, .sec-edit textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px rgba(212,172,96,.2); }
+    .icon-btn { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--line-2); background: #fff; color: var(--muted); cursor: pointer; font-size: 1.1rem; }
+    .icon-btn:hover { background: var(--cream-2); color: var(--navy); }
+    .icon-btn.danger:hover { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .cv-empty { text-align: center; padding: 40px 20px; color: var(--muted); }
+
+    /* ═══ معاينة الطباعة ═══ */
+    .print-backdrop { place-items: stretch; padding: 16px; }
+    .print-shell { display: flex; flex-direction: column; width: min(980px, 100%); margin: 0 auto; background: #e9e4d6; border-radius: 20px; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,.35); }
+    .print-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 12px 16px; background: var(--navy); color: #fff; border-bottom: 4px solid var(--gold); }
+    .print-bar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .print-opt { display: inline-flex; align-items: center; gap: 6px; font-size: .88rem; color: #dbe6f4; margin-inline-end: 6px; }
+    .print-stage { flex: 1; overflow: auto; padding: 24px; display: flex; justify-content: center; }
+    #printFrame { width: 794px; height: 1123px; border: 0; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.18); transform-origin: top center; flex: none; }
+
+    @media (max-width: 780px) {
+      .cv-set-grid, .cv-set-grid.two { grid-template-columns: 1fr; }
+      .cv-photo-row { grid-column: auto; }
+    }
+
     /* ═══ الشاشات الصغيرة ═══ */
     @media (max-width: 780px) {
       .vm-grid, .bio-grid { grid-template-columns: 1fr; }
@@ -593,6 +639,89 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
       html { scroll-behavior: auto; }
+    }
+  </style>
+  <style id="cvStyles">
+    .cv { --cv-head: #7d5a0b; --cv-sec: #fffdf8; --cv-font: 'Tajawal'; --cv-size: 15px;
+      font-family: var(--cv-font), Tahoma, Arial, sans-serif; font-size: var(--cv-size);
+      color: #142a46; line-height: 1.75; background: #fff; direction: rtl; text-align: right;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .cv * { box-sizing: border-box; margin: 0; padding: 0; }
+    .cv h1 { font-size: 1.75em; font-weight: 800; line-height: 1.3; }
+    .cv .cv-role { font-weight: 700; font-size: 1.05em; }
+    .cv .cv-org { font-size: .92em; opacity: .85; }
+    .cv .cv-summary { margin-top: 8px; white-space: pre-wrap; }
+    .cv .cv-photo { width: 118px; height: 118px; object-fit: cover; display: block; flex: none; background: #fdeeb6; }
+    .cv .cv-initial { display: grid; place-items: center; font-weight: 800; font-size: 2.6em; color: #102744; background: #f3cd7b; }
+    .cv .f-rounded { border-radius: 26px; } .cv .f-circle { border-radius: 50%; } .cv .f-square { border-radius: 6px; }
+    .cv .cv-sec { background: var(--cv-sec); border: 1px solid #ede2c3; border-radius: 14px; padding: 14px 18px; break-inside: avoid; page-break-inside: avoid; }
+    .cv .cv-sec h3 { color: var(--cv-head); font-size: 1.08em; font-weight: 800; margin-bottom: 8px; padding-bottom: 6px;
+      border-bottom: 2px solid color-mix(in srgb, var(--cv-head) 22%, transparent); }
+    .cv .cv-tl { list-style: none; }
+    .cv .cv-tl li { display: grid; grid-template-columns: minmax(0, auto) 1fr; gap: 2px 14px; padding: 5px 0; border-bottom: 1px dashed #ede2c3; }
+    .cv .cv-tl li:last-child { border-bottom: 0; }
+    .cv .cv-tl b { color: var(--cv-head); font-size: .88em; white-space: nowrap; padding-top: 1px; }
+    .cv .cv-tl li.nodate { grid-template-columns: 1fr; }
+    .cv .cv-list { padding-inline-start: 18px; }
+    .cv .cv-list li { padding: 2px 0; }
+    .cv .cv-list li::marker { color: var(--cv-head); }
+    .cv .cv-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cv .cv-tags span { padding: 2px 12px; border-radius: 999px; border: 1px solid #e2d3a8; background: #fff; font-size: .9em; }
+    .cv .cv-text { white-space: pre-wrap; }
+    .cv .cv-stats { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cv .cv-stat { min-width: 92px; padding: 6px 12px; border-radius: 12px; text-align: center; }
+    .cv .cv-stat strong { display: block; font-size: 1.3em; font-weight: 800; line-height: 1.3; }
+    .cv .cv-stat span { font-size: .78em; }
+    .cv .cv-contacts { list-style: none; display: grid; gap: 4px; font-size: .92em; }
+    .cv .cv-contacts li::before { content: '•'; margin-inline-end: 6px; color: var(--cv-head); }
+
+    /* عصري بعمود جانبي */
+    .cv-sidebar { display: grid; grid-template-columns: 34% 1fr; border-radius: 22px; overflow: hidden; border: 1px solid #ede2c3; }
+    .cv-sidebar .cv-aside { background: var(--cv-head); color: #fff; padding: 28px 20px; display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center; }
+    .cv-sidebar .cv-aside .cv-role { color: #fde9b5; }
+    .cv-sidebar .cv-aside .cv-sec { width: 100%; text-align: right; background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.22); }
+    .cv-sidebar .cv-aside .cv-sec h3 { color: #fff; border-color: rgba(255,255,255,.3); }
+    .cv-sidebar .cv-aside .cv-tags span { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.28); color: #fff; }
+    .cv-sidebar .cv-aside .cv-stat { background: rgba(255,255,255,.12); }
+    .cv-sidebar .cv-aside .cv-contacts li::before, .cv-sidebar .cv-aside .cv-list li::marker { color: #fde9b5; }
+    .cv-sidebar .cv-aside .cv-stats { justify-content: center; }
+    .cv-sidebar .cv-main { padding: 26px; display: flex; flex-direction: column; gap: 14px; }
+
+    /* كلاسيكي */
+    .cv-classic { padding: 30px; border-radius: 22px; border: 1px solid #ede2c3; }
+    .cv-classic .cv-head, .cv-minimal .cv-head { display: flex; gap: 22px; align-items: center; padding-bottom: 18px; margin-bottom: 18px; border-bottom: 3px solid var(--cv-head); }
+    .cv-classic .cv-head h1 { color: var(--cv-head); }
+    .cv-classic .cv-head-text { flex: 1; }
+    .cv-classic .cv-stat, .cv-minimal .cv-stat { background: var(--cv-sec); border: 1px solid #ede2c3; }
+    .cv-classic .cv-stat strong, .cv-minimal .cv-stat strong { color: var(--cv-head); }
+    .cv-classic .cv-head .cv-stats { margin-top: 10px; }
+    .cv-classic .cv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .cv-classic .cv-grid .wide { grid-column: 1 / -1; }
+
+    /* مبسّط */
+    .cv-minimal { padding: 34px 40px; border-radius: 22px; border: 1px solid #ede2c3; }
+    .cv-minimal .cv-head { flex-direction: column; text-align: center; border-bottom-width: 1px; border-color: #e2d3a8; }
+    .cv-minimal .cv-head .cv-stats, .cv-minimal .cv-head .cv-contacts { justify-content: center; }
+    .cv-minimal .cv-head .cv-contacts { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+    .cv-minimal .cv-body { display: flex; flex-direction: column; gap: 6px; }
+    .cv-minimal .cv-sec { background: transparent; border: 0; border-radius: 0; padding: 8px 0; }
+
+    /* الطباعة */
+    .cv.is-print { border: 0; border-radius: 0; min-height: 100%; }
+    .cv.is-print.cv-sidebar { min-height: 297mm; }
+    .cv.no-color { --cv-head: #222 !important; --cv-sec: #fff !important; }
+    .cv.no-color.cv-sidebar .cv-aside { background: #fff; color: #111; border-inline-end: 2px solid #222; }
+    .cv.no-color.cv-sidebar .cv-aside .cv-role { color: #333; }
+    .cv.no-color.cv-sidebar .cv-aside .cv-sec { background: #fff; border-color: #ccc; }
+    .cv.no-color.cv-sidebar .cv-aside .cv-sec h3 { color: #111; border-color: #ccc; }
+    .cv.no-color.cv-sidebar .cv-aside .cv-tags span { color: #111; border-color: #bbb; background: #fff; }
+    .cv.no-color.cv-sidebar .cv-aside .cv-stat { background: #f2f2f2; }
+
+    @media (max-width: 700px) {
+      .cv-sidebar:not(.is-print) { grid-template-columns: 1fr; }
+      .cv-classic:not(.is-print) .cv-grid { grid-template-columns: 1fr; }
+      .cv-classic:not(.is-print) .cv-head { flex-direction: column; text-align: center; }
+      .cv-minimal:not(.is-print) { padding: 24px 18px; }
     }
   </style>
 </head>
@@ -626,6 +755,11 @@
       <symbol id="i-hash" viewBox="0 0 24 24"><path d="M5 9h15M4 15h15M10 3 8 21M16 3l-2 18"/></symbol>
       <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></symbol>
       <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+      <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><path d="M7 14h10v6.5H7z"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
       <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
     </defs>
   </svg>
@@ -672,36 +806,39 @@
 
       <!-- ═══ الرئيسية ═══ -->
       <div id="homeView" class="content" hidden>
+        <div class="edit-bar">
+          <button class="btn btn-secondary" onclick="openHomeEditor()"><svg class="ic"><use href="#i-edit"/></svg>تعديل محتوى الرئيسية</button>
+        </div>
         <section class="home-hero">
           <div class="hero-mark" aria-hidden="true">ب</div>
           <div>
-            <h1>بصمة في الدعم الإشرافي</h1>
-            <p>منصة إشرافية متكاملة لدعم التميز المدرسي، وتطوير الممارسات التعليمية، وتحسين نواتج التعلم.</p>
-            <span class="hero-badge"><svg class="ic"><use href="#i-building"/></svg>الإدارة العامة للتعليم بمكة المكرمة</span>
+            <h1 id="hHeroTitle">بصمة في الدعم الإشرافي</h1>
+            <p id="hHeroSub">منصة إشرافية متكاملة لدعم التميز المدرسي، وتطوير الممارسات التعليمية، وتحسين نواتج التعلم.</p>
+            <span class="hero-badge" id="hBadgeWrap"><svg class="ic"><use href="#i-building"/></svg><span id="hBadge">الإدارة العامة للتعليم بمكة المكرمة</span></span>
           </div>
         </section>
 
-        <h2 class="sec-title">الرؤية والرسالة</h2>
-        <div class="vm-grid">
-          <article class="vm-card paper">
+        <h2 class="sec-title" id="hVmTitle">الرؤية والرسالة</h2>
+        <div class="vm-grid" id="hVmGrid">
+          <article class="vm-card paper" id="hVisionCard">
             <div class="vm-head">
               <span class="tile"><svg class="ic"><use href="#i-eye"/></svg></span>
               <div><div class="vm-kicker">إلى أين نتجه</div><h3>الرؤية المهنية</h3></div>
             </div>
-            <p>بناء مجتمع تعليمي متميز يُحقق نقلة نوعية في جودة التعليم، من خلال إشراف تربوي فاعل يُمكِّن المعلمين ويُنمّي إمكاناتهم، ويرتقي بمستوى التحصيل الأكاديمي لدى الطلاب.</p>
+            <p id="hVision">بناء مجتمع تعليمي متميز يُحقق نقلة نوعية في جودة التعليم، من خلال إشراف تربوي فاعل يُمكِّن المعلمين ويُنمّي إمكاناتهم، ويرتقي بمستوى التحصيل الأكاديمي لدى الطلاب.</p>
           </article>
-          <article class="vm-card paper">
+          <article class="vm-card paper" id="hMissionCard">
             <div class="vm-head">
               <span class="tile"><svg class="ic"><use href="#i-flag"/></svg></span>
               <div><div class="vm-kicker">كيف نعمل</div><h3>الرسالة المهنية</h3></div>
             </div>
-            <p>تقديم دعم إشرافي تطويري متكامل يعتمد على البيانات والأدلة، يرتكز على بناء شراكات حقيقية مع المعلمين والقيادات المدرسية، لتحقيق مدارس متعلِّمة ومعلمين متميزين.</p>
+            <p id="hMission">تقديم دعم إشرافي تطويري متكامل يعتمد على البيانات والأدلة، يرتكز على بناء شراكات حقيقية مع المعلمين والقيادات المدرسية، لتحقيق مدارس متعلِّمة ومعلمين متميزين.</p>
           </article>
         </div>
 
-        <h2 class="sec-title">القيم المهنية</h2>
-        <div class="values-row paper">
-          <div class="values-tags">
+        <h2 class="sec-title" id="hValuesTitle">القيم المهنية</h2>
+        <div class="values-row paper" id="hValuesRow">
+          <div class="values-tags" id="hValues">
             <span class="value-tag">التميز والإتقان</span>
             <span class="value-tag">الشراكة والتعاون</span>
             <span class="value-tag">التطوير المستمر</span>
@@ -737,79 +874,116 @@
 
       <!-- ═══ السيرة الذاتية ═══ -->
       <div id="bioView" class="content" hidden>
-        <section class="bio-hero">
-          <div class="bio-avatar" aria-hidden="true">ع</div>
+        <div class="page-header">
           <div>
-            <h2>عبدالله بن محمد الشمراني</h2>
-            <div class="bio-title">مشرف تربوي — التعليم العام</div>
-            <div class="bio-org">الإدارة العامة للتعليم بمكة المكرمة</div>
-            <div class="bio-stats-row">
-              <div class="bio-stat"><span class="num">23</span><span class="lbl">عاماً في التعليم</span></div>
-              <div class="bio-stat"><span class="num">3</span><span class="lbl">مدارس مُشرف عليها</span></div>
-              <div class="bio-stat"><span class="num">مكة</span><span class="lbl">المكرمة</span></div>
+            <span class="eyebrow"><svg class="ic"><use href="#i-user"/></svg>الملف المهني</span>
+            <h1>السيرة الذاتية</h1>
+            <p>كل الحقول اختيارية؛ الأقسام الفارغة لا تظهر في العرض ولا في الطباعة.</p>
+          </div>
+          <div class="cv-toolbar">
+            <button class="btn btn-secondary" onclick="toggleCvPanel('cvSettings')"><svg class="ic"><use href="#i-sliders"/></svg>إعدادات السيرة</button>
+            <button class="btn btn-secondary" onclick="toggleCvPanel('cvEditor')"><svg class="ic"><use href="#i-edit"/></svg>تعديل البيانات</button>
+            <button class="btn btn-gold" onclick="openCvPrint()"><svg class="ic"><use href="#i-print"/></svg>معاينة الطباعة A4</button>
+          </div>
+        </div>
+
+        <!-- لوحة الإعدادات -->
+        <section id="cvSettings" class="paper cv-panel" hidden>
+          <div class="cv-panel-head">
+            <h3>إعدادات السيرة الذاتية</h3>
+            <p>اختر القالب والخط والألوان والصورة؛ تظهر التغييرات مباشرة في العرض.</p>
+          </div>
+          <div class="cv-set-grid">
+            <div class="form-row">
+              <label for="cvTemplate">قالب السيرة</label>
+              <select id="cvTemplate" onchange="cvSettingChanged()">
+                <option value="sidebar">عصري بعمود جانبي</option>
+                <option value="classic">كلاسيكي بأقسام</option>
+                <option value="minimal">مبسّط بعمود واحد</option>
+              </select>
             </div>
+            <div class="form-row">
+              <label for="cvFont">الخط</label>
+              <select id="cvFont" onchange="cvSettingChanged()"></select>
+            </div>
+            <div class="form-row">
+              <label for="cvFontSize">حجم الخط</label>
+              <select id="cvFontSize" onchange="cvSettingChanged()">
+                <option value="14">صغير</option>
+                <option value="15">متوسط</option>
+                <option value="16">كبير</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="cvHeadColor">لون العناوين</label>
+              <input type="color" id="cvHeadColor" oninput="cvSettingChanged()">
+            </div>
+            <div class="form-row">
+              <label for="cvSecColor">لون خلفية الأقسام</label>
+              <input type="color" id="cvSecColor" oninput="cvSettingChanged()">
+            </div>
+            <div class="form-row">
+              <label for="cvFrame">إطار الصورة</label>
+              <select id="cvFrame" onchange="cvSettingChanged()">
+                <option value="rounded">مربع بحواف ناعمة</option>
+                <option value="circle">دائري</option>
+                <option value="square">مربع</option>
+                <option value="none">بدون صورة</option>
+              </select>
+            </div>
+            <div class="form-row cv-photo-row">
+              <label for="cvPhotoInput">الصورة الشخصية</label>
+              <div class="cv-photo-ctl">
+                <input type="file" id="cvPhotoInput" accept="image/*" onchange="cvPhotoPicked(this)">
+                <button type="button" class="btn btn-secondary" onclick="cvRemovePhoto()">إزالة الصورة</button>
+              </div>
+            </div>
+          </div>
+          <div class="cv-panel-foot">
+            <button class="btn btn-secondary" onclick="cvResetColors()">استعادة الألوان الافتراضية</button>
+            <button class="btn btn-primary" onclick="saveCv()"><svg class="ic"><use href="#i-save"/></svg>حفظ الإعدادات</button>
+            <button class="btn btn-gold" onclick="saveCv().then(ok => ok && openCvPrint())"><svg class="ic"><use href="#i-print"/></svg>حفظ ثم معاينة الطباعة</button>
           </div>
         </section>
 
-        <div class="bio-grid">
-          <div class="bio-section paper">
-            <h3><span class="tile sm"><svg class="ic"><use href="#i-cap"/></svg></span>المؤهلات العلمية</h3>
-            <ul class="bio-timeline">
-              <li><span class="bio-tl-year">ماجستير</span><span>الإدارة التربوية — جامعة أم القرى</span></li>
-              <li><span class="bio-tl-year">بكالوريوس</span><span>التربية وعلم النفس — جامعة أم القرى</span></li>
-            </ul>
+        <!-- محرر البيانات -->
+        <section id="cvEditor" class="paper cv-panel" hidden>
+          <div class="cv-panel-head">
+            <h3>تعديل بيانات السيرة</h3>
+            <p>كل الحقول اختيارية. في القوائم اكتب كل عنصر في سطر؛ وفي «القائمة الزمنية» افصل التاريخ عن الوصف بالرمز | مثل: <code>2016 — الآن | مشرف تربوي</code></p>
           </div>
-
-          <div class="bio-section paper">
-            <h3><span class="tile sm"><svg class="ic"><use href="#i-brief"/></svg></span>المسيرة المهنية</h3>
-            <ul class="bio-timeline">
-              <li><span class="bio-tl-year">2016 — الآن</span><span>مشرف تربوي — الإدارة العامة للتعليم بمكة المكرمة</span></li>
-              <li><span class="bio-tl-year">2010 — 2016</span><span>رئيس قسم — مدرسة ثانوية بمكة المكرمة</span></li>
-              <li><span class="bio-tl-year">2003 — 2010</span><span>معلم رياضيات — مدارس التعليم العام بمكة المكرمة</span></li>
-            </ul>
+          <div class="cv-set-grid">
+            <div class="form-row"><label for="cvName">الاسم</label><input id="cvName" oninput="cvEdited()"></div>
+            <div class="form-row"><label for="cvTitle">المسمى الوظيفي</label><input id="cvTitle" oninput="cvEdited()"></div>
+            <div class="form-row"><label for="cvOrg">جهة العمل</label><input id="cvOrg" oninput="cvEdited()"></div>
           </div>
-
-          <div class="bio-section paper">
-            <h3><span class="tile sm"><svg class="ic"><use href="#i-school"/></svg></span>المدارس المُشرف عليها حالياً</h3>
-            <ul class="bio-timeline">
-              <li><span class="bio-tl-year">26228</span><span>مدرسة محمد بن سعود الابتدائية</span></li>
-              <li><span class="bio-tl-year">26318</span><span>مدرسة المسور الابتدائية</span></li>
-              <li><span class="bio-tl-year">26716</span><span>مدرسة ابن عقيل الابتدائية</span></li>
-            </ul>
-          </div>
-
-          <div class="bio-section paper">
-            <h3><span class="tile sm"><svg class="ic"><use href="#i-trophy"/></svg></span>الإنجازات والمبادرات</h3>
-            <ul class="bio-timeline">
-              <li><span class="bio-tl-year">2024</span><span>تطوير منصة «بصمة» الإشرافية الرقمية لدعم التميز المدرسي</span></li>
-              <li><span class="bio-tl-year">2023</span><span>مبادرة «منافسون» للاختبارات المركزية في المرحلة الابتدائية</span></li>
-              <li><span class="bio-tl-year">2022</span><span>تطوير برامج تدريبية لتعزيز كفاءات المعلمين في التقنية التعليمية</span></li>
-            </ul>
-          </div>
-
-          <div class="bio-section paper wide">
-            <h3><span class="tile sm"><svg class="ic"><use href="#i-spark"/></svg></span>المهارات والكفاءات</h3>
-            <div class="bio-skills-grid">
-              <span class="skill-pill">الإشراف التربوي التطويري</span>
-              <span class="skill-pill">تحليل بيانات التعليم</span>
-              <span class="skill-pill">خطط التحسين المدرسي</span>
-              <span class="skill-pill">التقنية التعليمية</span>
-              <span class="skill-pill">برمجة تطبيقات تعليمية</span>
-              <span class="skill-pill">تصميم المواد التدريبية</span>
-              <span class="skill-pill">قيادة ورش العمل</span>
-              <span class="skill-pill">البحث الإجرائي</span>
-              <span class="skill-pill">مهارات التواصل</span>
+          <div class="cv-set-grid two">
+            <div class="form-row">
+              <label for="cvStats">أرقام بارزة <small>(الرقم | الوصف)</small></label>
+              <textarea id="cvStats" rows="3" oninput="cvEdited()" placeholder="مثال: 3 | مدارس مُشرف عليها"></textarea>
+            </div>
+            <div class="form-row">
+              <label for="cvContacts">بيانات التواصل <small>(سطر لكل عنصر)</small></label>
+              <textarea id="cvContacts" rows="3" oninput="cvEdited()" placeholder="مثال: مكة المكرمة"></textarea>
+            </div>
+            <div class="form-row" style="grid-column:1/-1">
+              <label for="cvSummary">نبذة مختصرة</label>
+              <textarea id="cvSummary" rows="3" oninput="cvEdited()"></textarea>
             </div>
           </div>
 
-          <div class="bio-section paper wide">
-            <h3><span class="tile sm"><svg class="ic"><use href="#i-pin"/></svg></span>التواصل</h3>
-            <div class="contact-grid">
-              <div class="contact-item"><svg class="ic"><use href="#i-pin"/></svg>شرائع المجاهدين، مكة المكرمة</div>
-              <div class="contact-item"><svg class="ic"><use href="#i-building"/></svg>الإدارة العامة للتعليم بمكة المكرمة</div>
-            </div>
+          <h4 class="cv-sub">الأقسام</h4>
+          <div id="cvSecEditor"></div>
+          <button type="button" class="btn btn-secondary" onclick="cvAddSection()"><svg class="ic"><use href="#i-plus"/></svg>إضافة قسم</button>
+
+          <div class="cv-panel-foot">
+            <button class="btn btn-secondary" onclick="cvCancelEdit()">إلغاء التعديلات</button>
+            <button class="btn btn-primary" onclick="saveCv()"><svg class="ic"><use href="#i-save"/></svg>حفظ السيرة</button>
           </div>
-        </div>
+        </section>
+
+        <!-- عرض السيرة -->
+        <div id="cvRender"></div>
       </div>
 
       <!-- ═══ لوحة المشرف: المدارس ═══ -->
@@ -1252,6 +1426,42 @@
   </div>
 
   <!-- تضمين scripts -->
+  <!-- محرر محتوى الرئيسية -->
+  <div id="homeModal" class="modal-backdrop" hidden>
+    <div class="modal">
+      <h2>تعديل محتوى الرئيسية</h2>
+      <p class="form-note">كل الحقول اختيارية؛ الحقل الفارغ يُخفى من الصفحة.</p>
+      <div class="form-row"><label for="he-title">العنوان الرئيسي</label><input id="he-title"></div>
+      <div class="form-row"><label for="he-sub">الوصف</label><textarea id="he-sub" rows="2"></textarea></div>
+      <div class="form-row"><label for="he-badge">الجهة</label><input id="he-badge"></div>
+      <div class="form-row"><label for="he-vision">الرؤية المهنية</label><textarea id="he-vision" rows="3"></textarea></div>
+      <div class="form-row"><label for="he-mission">الرسالة المهنية</label><textarea id="he-mission" rows="3"></textarea></div>
+      <div class="form-row"><label for="he-values">القيم المهنية <small>(قيمة في كل سطر)</small></label><textarea id="he-values" rows="5"></textarea></div>
+      <p id="homeError" class="error-msg" hidden></p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeModal('homeModal')">إلغاء</button>
+        <button class="btn btn-primary" onclick="saveHome()">حفظ المحتوى</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- معاينة طباعة السيرة -->
+  <div id="printModal" class="modal-backdrop print-backdrop" hidden>
+    <div class="print-shell">
+      <div class="print-bar">
+        <strong>معاينة الطباعة — A4</strong>
+        <div class="print-bar-actions">
+          <label class="print-opt"><input type="checkbox" id="prColor" checked onchange="refreshCvPrint()"> طباعة الألوان</label>
+          <button class="btn btn-gold" onclick="printCvNow()"><svg class="ic"><use href="#i-print"/></svg>طباعة / حفظ PDF</button>
+          <button class="btn btn-secondary" onclick="closeModal('printModal')">إغلاق</button>
+        </div>
+      </div>
+      <div class="print-stage" id="printStage">
+        <iframe id="printFrame" title="معاينة الطباعة"></iframe>
+      </div>
+    </div>
+  </div>
+
   <script>
     // ═══════════════════════════════════════════════════════
     //  إعادة توجيه SPA من 404.html
@@ -1284,6 +1494,7 @@
       document.getElementById('app').style.display = 'flex';
 
       if (SESSION.role === 'admin') {
+        loadSiteContent();
         document.getElementById('adminBadge').hidden = false;
         document.getElementById('topPagesNav').hidden = false;
         showAdminView();
@@ -2089,6 +2300,399 @@
       }
     }
     function addDomainReport(d)   { alert('إضافة تقرير في الميدان ' + d + ' — سيُضاف قريباً'); }
+    // ═══════════════════════════════════════════════════════
+    //  محتوى الموقع القابل للتعديل (الرئيسية + السيرة الذاتية)
+    // ═══════════════════════════════════════════════════════
+    const CV_FONTS = [
+      'Tajawal', 'Cairo', 'Almarai', 'IBM Plex Sans Arabic', 'Readex Pro',
+      'Noto Kufi Arabic', 'Noto Naskh Arabic', 'Amiri', 'Markazi Text'
+    ];
+    const CV_DEFAULT_SETTINGS = {
+      template: 'sidebar', font: 'Tajawal', size: '15',
+      headColor: '#1d4572', secColor: '#fffdf8', frame: 'rounded', photo: ''
+    };
+    const CV_DEFAULT = {
+      settings: { ...CV_DEFAULT_SETTINGS },
+      name: 'عبدالله الشمراني',
+      title: 'مشرف تربوي — التعليم العام',
+      org: 'الإدارة العامة للتعليم بمكة المكرمة',
+      summary: '',
+      stats: '',
+      contacts: 'شرائع المجاهدين، مكة المكرمة',
+      sections: [
+        { title: 'المؤهلات العلمية', kind: 'timeline', lines: '' },
+        { title: 'المسيرة المهنية', kind: 'timeline', lines: '' },
+        { title: 'المدارس المُشرف عليها', kind: 'timeline', lines: '26716 | مدرسة ابن عقيل\n26318 | مدرسة المسور\n26228 | مدرسة محمد بن سعود' },
+        { title: 'الإنجازات والمبادرات', kind: 'list', lines: '' },
+        { title: 'الدورات والتدريب', kind: 'timeline', lines: '' },
+        { title: 'المهارات والكفاءات', kind: 'tags', lines: '' },
+      ],
+    };
+    const HOME_DEFAULT = {
+      title: 'بصمة في الدعم الإشرافي',
+      sub: 'منصة إشرافية متكاملة لدعم التميز المدرسي، وتطوير الممارسات التعليمية، وتحسين نواتج التعلم.',
+      badge: 'الإدارة العامة للتعليم بمكة المكرمة',
+      vision: 'بناء مجتمع تعليمي متميز يُحقق نقلة نوعية في جودة التعليم، من خلال إشراف تربوي فاعل يُمكِّن المعلمين ويُنمّي إمكاناتهم، ويرتقي بمستوى التحصيل الأكاديمي لدى الطلاب.',
+      mission: 'تقديم دعم إشرافي تطويري متكامل يعتمد على البيانات والأدلة، يرتكز على بناء شراكات حقيقية مع المعلمين والقيادات المدرسية، لتحقيق مدارس متعلِّمة ومعلمين متميزين.',
+      values: 'التميز والإتقان\nالشراكة والتعاون\nالتطوير المستمر\nالأثر الإيجابي\nالابتكار والإبداع\nالمسؤولية والأمانة\nالاحترافية',
+    };
+
+    let cvData = structuredClone(CV_DEFAULT);
+    let cvSaved = structuredClone(CV_DEFAULT);
+    let homeData = { ...HOME_DEFAULT };
+
+    const clone = o => JSON.parse(JSON.stringify(o));
+    const lines = t => String(t || '').split('\n').map(x => x.trim()).filter(Boolean);
+    function splitPipe(line) {
+      const i = line.indexOf('|');
+      return i < 0 ? ['', line] : [line.slice(0, i).trim(), line.slice(i + 1).trim()];
+    }
+
+    function ensureFont(name) {
+      if (!name || name === 'Tajawal') return;
+      const id = 'font-' + name.replace(/\s+/g, '-');
+      if (document.getElementById(id)) return;
+      const l = document.createElement('link');
+      l.id = id; l.rel = 'stylesheet';
+      l.href = fontHref(name);
+      document.head.appendChild(l);
+    }
+    const fontHref = name => 'https://fonts.googleapis.com/css2?family=' + name.replace(/\s+/g, '+') + ':wght@400;700&display=swap';
+
+    async function loadSiteContent() {
+      try {
+        const [cv, home] = await Promise.all([
+          SESSION.apiCall('site/cv').catch(() => null),
+          SESSION.apiCall('site/home').catch(() => null),
+        ]);
+        if (cv && typeof cv === 'object') {
+          cvData = { ...clone(CV_DEFAULT), ...cv, settings: { ...CV_DEFAULT_SETTINGS, ...(cv.settings || {}) } };
+          if (!Array.isArray(cvData.sections)) cvData.sections = clone(CV_DEFAULT.sections);
+        }
+        if (home && typeof home === 'object') homeData = { ...HOME_DEFAULT, ...home };
+      } catch (e) { console.warn('تعذر تحميل المحتوى', e); }
+      cvSaved = clone(cvData);
+      renderHome();
+      fillCvForms();
+      renderCv();
+    }
+
+    // ═══ الرئيسية ═══
+    function setText(id, val, hideId) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val || '';
+      const box = document.getElementById(hideId || id);
+      if (box) box.hidden = !String(val || '').trim();
+    }
+    function renderHome() {
+      const h = homeData;
+      setText('hHeroTitle', h.title);
+      setText('hHeroSub', h.sub);
+      setText('hBadge', h.badge, 'hBadgeWrap');
+      setText('hVision', h.vision, 'hVisionCard');
+      setText('hMission', h.mission, 'hMissionCard');
+      const anyVm = (h.vision || '').trim() || (h.mission || '').trim();
+      document.getElementById('hVmTitle').hidden = !anyVm;
+      document.getElementById('hVmGrid').hidden = !anyVm;
+      document.getElementById('hVmGrid').style.gridTemplateColumns =
+        (h.vision || '').trim() && (h.mission || '').trim() ? '' : '1fr';
+      const vals = lines(h.values);
+      document.getElementById('hValues').innerHTML = vals.map(v => `<span class="value-tag">${esc(v)}</span>`).join('');
+      document.getElementById('hValuesTitle').hidden = !vals.length;
+      document.getElementById('hValuesRow').hidden = !vals.length;
+    }
+    function openHomeEditor() {
+      const h = homeData;
+      document.getElementById('he-title').value = h.title || '';
+      document.getElementById('he-sub').value = h.sub || '';
+      document.getElementById('he-badge').value = h.badge || '';
+      document.getElementById('he-vision').value = h.vision || '';
+      document.getElementById('he-mission').value = h.mission || '';
+      document.getElementById('he-values').value = h.values || '';
+      document.getElementById('homeError').hidden = true;
+      document.getElementById('homeModal').hidden = false;
+    }
+    async function saveHome() {
+      const next = {
+        title: document.getElementById('he-title').value.trim(),
+        sub: document.getElementById('he-sub').value.trim(),
+        badge: document.getElementById('he-badge').value.trim(),
+        vision: document.getElementById('he-vision').value.trim(),
+        mission: document.getElementById('he-mission').value.trim(),
+        values: document.getElementById('he-values').value.trim(),
+      };
+      const errEl = document.getElementById('homeError');
+      try {
+        await SESSION.apiCall('site/home', { method: 'PUT', body: JSON.stringify(next) });
+        homeData = next; renderHome(); closeModal('homeModal'); showSaved();
+      } catch (e) { errEl.textContent = 'تعذر الحفظ: ' + e.message; errEl.hidden = false; }
+    }
+
+    // ═══ السيرة الذاتية: اللوحات ═══
+    function toggleCvPanel(id) {
+      const el = document.getElementById(id);
+      el.hidden = !el.hidden;
+      if (!el.hidden) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function fillCvForms() {
+      const st = cvData.settings;
+      const fontSel = document.getElementById('cvFont');
+      if (!fontSel.options.length) {
+        fontSel.innerHTML = CV_FONTS.map(f => `<option value="${f}" style="font-family:'${f}'">${f}</option>`).join('');
+      }
+      document.getElementById('cvTemplate').value = st.template;
+      fontSel.value = st.font;
+      document.getElementById('cvFontSize').value = st.size;
+      document.getElementById('cvHeadColor').value = st.headColor;
+      document.getElementById('cvSecColor').value = st.secColor;
+      document.getElementById('cvFrame').value = st.frame;
+      document.getElementById('cvName').value = cvData.name || '';
+      document.getElementById('cvTitle').value = cvData.title || '';
+      document.getElementById('cvOrg').value = cvData.org || '';
+      document.getElementById('cvStats').value = cvData.stats || '';
+      document.getElementById('cvContacts').value = cvData.contacts || '';
+      document.getElementById('cvSummary').value = cvData.summary || '';
+      renderSecEditor();
+    }
+
+    const KIND_OPTS = [
+      ['timeline', 'قائمة زمنية (التاريخ | الوصف)'],
+      ['list', 'قائمة نقاط'],
+      ['tags', 'وسوم قصيرة'],
+      ['text', 'نص حر'],
+    ];
+    function renderSecEditor() {
+      const box = document.getElementById('cvSecEditor');
+      box.innerHTML = '';
+      cvData.sections.forEach((sec, i) => {
+        const d = document.createElement('div');
+        d.className = 'sec-edit';
+        d.innerHTML = `
+          <div class="se-row">
+            <input class="se-title" placeholder="عنوان القسم" value="${esc(sec.title)}">
+            <select class="se-kind">${KIND_OPTS.map(([v, l]) => `<option value="${v}" ${sec.kind === v ? 'selected' : ''}>${l}</option>`).join('')}</select>
+            <button type="button" class="icon-btn" title="نقل للأعلى" onclick="cvMoveSection(${i})" ${i === 0 ? 'disabled' : ''}><svg class="ic"><use href="#i-up"/></svg></button>
+            <button type="button" class="icon-btn danger" title="حذف القسم" onclick="cvDeleteSection(${i})"><svg class="ic"><use href="#i-trash"/></svg></button>
+          </div>
+          <textarea class="se-lines" placeholder="${sec.kind === 'timeline' ? 'مثال: 2016 — الآن | مشرف تربوي' : sec.kind === 'text' ? 'اكتب النص هنا' : 'عنصر في كل سطر'}">${esc(sec.lines)}</textarea>`;
+        d.addEventListener('input', cvEdited);
+        d.addEventListener('change', cvEdited);
+        box.appendChild(d);
+      });
+    }
+    function readSecEditor() {
+      return [...document.querySelectorAll('#cvSecEditor .sec-edit')].map(d => ({
+        title: d.querySelector('.se-title').value.trim(),
+        kind: d.querySelector('.se-kind').value,
+        lines: d.querySelector('.se-lines').value,
+      }));
+    }
+    function cvEdited() {
+      cvData.name = document.getElementById('cvName').value.trim();
+      cvData.title = document.getElementById('cvTitle').value.trim();
+      cvData.org = document.getElementById('cvOrg').value.trim();
+      cvData.stats = document.getElementById('cvStats').value;
+      cvData.contacts = document.getElementById('cvContacts').value;
+      cvData.summary = document.getElementById('cvSummary').value;
+      cvData.sections = readSecEditor();
+      renderCv();
+    }
+    function cvAddSection() {
+      cvData.sections = readSecEditor();
+      cvData.sections.push({ title: 'قسم جديد', kind: 'list', lines: '' });
+      renderSecEditor(); renderCv();
+      const last = document.querySelector('#cvSecEditor .sec-edit:last-child .se-title');
+      if (last) { last.focus(); last.select(); }
+    }
+    function cvDeleteSection(i) {
+      cvData.sections = readSecEditor();
+      if (!confirm('حذف قسم «' + (cvData.sections[i].title || 'بدون عنوان') + '»؟')) return;
+      cvData.sections.splice(i, 1);
+      renderSecEditor(); renderCv();
+    }
+    function cvMoveSection(i) {
+      cvData.sections = readSecEditor();
+      if (i < 1) return;
+      [cvData.sections[i - 1], cvData.sections[i]] = [cvData.sections[i], cvData.sections[i - 1]];
+      renderSecEditor(); renderCv();
+    }
+    function cvCancelEdit() {
+      cvData = clone(cvSaved);
+      fillCvForms(); renderCv();
+    }
+
+    function cvSettingChanged() {
+      const st = cvData.settings;
+      st.template = document.getElementById('cvTemplate').value;
+      st.font = document.getElementById('cvFont').value;
+      st.size = document.getElementById('cvFontSize').value;
+      st.headColor = document.getElementById('cvHeadColor').value;
+      st.secColor = document.getElementById('cvSecColor').value;
+      st.frame = document.getElementById('cvFrame').value;
+      renderCv();
+    }
+    function cvResetColors() {
+      cvData.settings.headColor = CV_DEFAULT_SETTINGS.headColor;
+      cvData.settings.secColor = CV_DEFAULT_SETTINGS.secColor;
+      document.getElementById('cvHeadColor').value = CV_DEFAULT_SETTINGS.headColor;
+      document.getElementById('cvSecColor').value = CV_DEFAULT_SETTINGS.secColor;
+      renderCv();
+    }
+
+    // الصورة: تُصغَّر إلى 400 بكسل وتُحفظ مع السيرة
+    function cvPhotoPicked(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) { alert('اختر ملف صورة'); return; }
+      const img = new Image();
+      const url = URL.createObjectURL(file);
+      img.onload = () => {
+        const max = 400, scale = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        cvData.settings.photo = c.toDataURL('image/jpeg', 0.86);
+        if (cvData.settings.frame === 'none') { cvData.settings.frame = 'rounded'; document.getElementById('cvFrame').value = 'rounded'; }
+        URL.revokeObjectURL(url);
+        renderCv();
+      };
+      img.onerror = () => alert('تعذر قراءة الصورة');
+      img.src = url;
+    }
+    function cvRemovePhoto() {
+      cvData.settings.photo = '';
+      document.getElementById('cvPhotoInput').value = '';
+      renderCv();
+    }
+
+    async function saveCv() {
+      if (!document.getElementById('cvEditor').hidden) cvEdited();
+      try {
+        await SESSION.apiCall('site/cv', { method: 'PUT', body: JSON.stringify(cvData) });
+        cvSaved = clone(cvData);
+        showSaved();
+        return true;
+      } catch (e) {
+        alert('تعذر حفظ السيرة: ' + e.message);
+        return false;
+      }
+    }
+
+    // ═══ السيرة الذاتية: القوالب ═══
+    function cvSectionHTML(sec) {
+      const items = lines(sec.lines);
+      if (!items.length && !(sec.kind === 'text' && String(sec.lines || '').trim())) return '';
+      let body = '';
+      if (sec.kind === 'timeline') {
+        body = '<ul class="cv-tl">' + items.map(l => {
+          const [a, b] = splitPipe(l);
+          return a ? `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>` : `<li class="nodate"><span>${esc(b)}</span></li>`;
+        }).join('') + '</ul>';
+      } else if (sec.kind === 'tags') {
+        body = '<div class="cv-tags">' + items.map(t => `<span>${esc(t)}</span>`).join('') + '</div>';
+      } else if (sec.kind === 'text') {
+        body = `<div class="cv-text">${esc(String(sec.lines).trim())}</div>`;
+      } else {
+        body = '<ul class="cv-list">' + items.map(t => `<li>${esc(t)}</li>`).join('') + '</ul>';
+      }
+      const wide = sec.kind === 'tags' || sec.kind === 'text' ? ' wide' : '';
+      return `<section class="cv-sec${wide}">${sec.title ? `<h3>${esc(sec.title)}</h3>` : ''}${body}</section>`;
+    }
+
+    function cvHTML(cv, opts = {}) {
+      const st = { ...CV_DEFAULT_SETTINGS, ...(cv.settings || {}) };
+      const photo = st.frame === 'none' ? '' : st.photo
+        ? `<img class="cv-photo f-${st.frame}" src="${st.photo}" alt="">`
+        : (cv.name ? `<div class="cv-photo cv-initial f-${st.frame}">${esc(cv.name.trim().charAt(0))}</div>` : '');
+      const stats = lines(cv.stats).map(l => { const [a, b] = splitPipe(l); return `<div class="cv-stat"><strong>${esc(a || b)}</strong>${a ? `<span>${esc(b)}</span>` : ''}</div>`; }).join('');
+      const statsHTML = stats ? `<div class="cv-stats">${stats}</div>` : '';
+      const contacts = lines(cv.contacts);
+      const contactsHTML = contacts.length ? `<ul class="cv-contacts">${contacts.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : '';
+      const ident = `${cv.name ? `<h1>${esc(cv.name)}</h1>` : ''}${cv.title ? `<div class="cv-role">${esc(cv.title)}</div>` : ''}${cv.org ? `<div class="cv-org">${esc(cv.org)}</div>` : ''}`;
+      const summary = String(cv.summary || '').trim();
+      const summaryHTML = summary ? `<p class="cv-summary">${esc(summary)}</p>` : '';
+      const secs = (cv.sections || []);
+      const style = `--cv-head:${st.headColor};--cv-sec:${st.secColor};--cv-font:'${st.font}';--cv-size:${st.size}px`;
+      const cls = `cv cv-${st.template}${opts.print ? ' is-print' : ''}${opts.noColor ? ' no-color' : ''}`;
+
+      if (st.template === 'sidebar') {
+        const side = secs.filter(s => s.kind === 'tags').map(cvSectionHTML).join('');
+        const main = secs.filter(s => s.kind !== 'tags').map(cvSectionHTML).join('');
+        const contactSec = contactsHTML ? `<section class="cv-sec"><h3>التواصل</h3>${contactsHTML}</section>` : '';
+        const summarySec = summary ? `<section class="cv-sec"><h3>نبذة</h3><div class="cv-text">${esc(summary)}</div></section>` : '';
+        return `<div class="${cls}" style="${style}">
+          <aside class="cv-aside">${photo}<div>${ident}</div>${statsHTML}${contactSec}${side}</aside>
+          <div class="cv-main">${summarySec}${main}</div></div>`;
+      }
+      if (st.template === 'classic') {
+        return `<div class="${cls}" style="${style}">
+          <header class="cv-head">${photo}<div class="cv-head-text">${ident}${summaryHTML}${statsHTML}</div></header>
+          <div class="cv-grid">${contactsHTML ? `<section class="cv-sec"><h3>التواصل</h3>${contactsHTML}</section>` : ''}${secs.map(cvSectionHTML).join('')}</div></div>`;
+      }
+      return `<div class="${cls}" style="${style}">
+        <header class="cv-head">${photo}<div>${ident}</div>${contactsHTML}${statsHTML}${summaryHTML}</header>
+        <div class="cv-body">${secs.map(cvSectionHTML).join('')}</div></div>`;
+    }
+
+    function renderCv() {
+      ensureFont(cvData.settings.font);
+      const box = document.getElementById('cvRender');
+      const hasContent = cvData.name || cvData.title || (cvData.sections || []).some(s => lines(s.lines).length);
+      box.innerHTML = hasContent ? cvHTML(cvData)
+        : `<div class="paper cv-empty">لا توجد بيانات بعد — اضغط «تعديل البيانات» لإضافة سيرتك.</div>`;
+    }
+
+    // ═══ معاينة الطباعة ═══
+    function buildPrintDoc() {
+      const noColor = !document.getElementById('prColor').checked;
+      const font = cvData.settings.font;
+      const css = document.getElementById('cvStyles').textContent;
+      return `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+        <title>${esc(cvData.name || 'السيرة الذاتية')}</title>
+        <link rel="stylesheet" href="${fontHref(font === 'Tajawal' ? 'Tajawal' : font)}">
+        <style>${css}
+          @page { size: A4; margin: 0; }
+          html, body { margin: 0; background: #fff; }
+          body { width: 210mm; min-height: 297mm; }
+          .cv.is-print:not(.cv-sidebar) { padding: 14mm 15mm; }
+          .cv.is-print.cv-sidebar .cv-main { padding: 12mm 10mm; }
+          .cv.is-print.cv-sidebar .cv-aside { padding: 12mm 7mm; }
+        </style></head><body>${cvHTML(cvData, { print: true, noColor })}</body></html>`;
+    }
+    function fitPrintFrame() {
+      const stage = document.getElementById('printStage');
+      const f = document.getElementById('printFrame');
+      const avail = stage.clientWidth - 48;
+      const scale = Math.min(1, avail / 794);
+      f.style.transform = `scale(${scale})`;
+      f.style.marginBottom = `${-(1123 * (1 - scale))}px`;
+      try {
+        const h = f.contentDocument && f.contentDocument.documentElement.scrollHeight;
+        if (h) { f.style.height = Math.max(1123, h) + 'px'; f.style.marginBottom = `${-(Math.max(1123, h) * (1 - scale))}px`; }
+      } catch (_) {}
+    }
+    function refreshCvPrint() {
+      const f = document.getElementById('printFrame');
+      f.onload = () => {
+        const d = f.contentDocument;
+        (d.fonts ? d.fonts.ready : Promise.resolve()).then(fitPrintFrame);
+        fitPrintFrame();
+      };
+      f.srcdoc = buildPrintDoc();
+    }
+    function openCvPrint() {
+      if (!document.getElementById('cvEditor').hidden) cvEdited();
+      document.getElementById('printModal').hidden = false;
+      refreshCvPrint();
+    }
+    function printCvNow() {
+      const f = document.getElementById('printFrame');
+      f.contentWindow.focus();
+      f.contentWindow.print();
+    }
+    window.addEventListener('resize', () => { if (!document.getElementById('printModal').hidden) fitPrintFrame(); });
+
   </script>
 
   <!-- منطق المصادقة -->
