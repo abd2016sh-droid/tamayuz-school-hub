@@ -808,6 +808,100 @@
   </div><!-- /#app -->
 
 
+  <!-- مودال إضافة زيارة إشرافية -->
+  <div id="visitModal" class="modal-backdrop" hidden>
+    <div class="modal">
+      <h2>📋 إضافة زيارة إشرافية</h2>
+      <div class="form-row">
+        <label>نوع الزيارة</label>
+        <select id="v-type">
+          <option>زيارة صفية</option>
+          <option>زيارة إدارية</option>
+          <option>متابعة خطة التحسين</option>
+          <option>زيارة تفتيشية</option>
+          <option>زيارة دعم ومتابعة</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>التاريخ</label>
+        <input type="date" id="v-date">
+      </div>
+      <div class="form-row">
+        <label>المعلم / الصف (اختياري)</label>
+        <input type="text" id="v-teacher" placeholder="مثال: أحمد محمد — الصف الرابع أ">
+      </div>
+      <div class="form-row">
+        <label>المخرجات والملاحظات</label>
+        <textarea id="v-notes" rows="4" placeholder="ما تم رصده وتوصيات المشرف…"></textarea>
+      </div>
+      <div class="form-row">
+        <label>الإجراءات المتفق عليها</label>
+        <textarea id="v-actions" rows="3" placeholder="الخطوات القادمة والمتابعة…"></textarea>
+      </div>
+      <p id="visitError" class="error-msg" hidden></p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeModal('visitModal')">إلغاء</button>
+        <button class="btn btn-primary" onclick="saveVisit()">💾 حفظ الزيارة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال إضافة تقرير أسبوعي -->
+  <div id="weeklyModal" class="modal-backdrop" hidden>
+    <div class="modal">
+      <h2>📅 إضافة تقرير أسبوعي</h2>
+      <div class="form-row">
+        <label>عنوان التقرير</label>
+        <input type="text" id="wr-title" placeholder="مثال: تقرير الأسبوع الثالث — نوفمبر">
+      </div>
+      <div class="form-row">
+        <label>الأسبوع / الفترة</label>
+        <input type="text" id="wr-week" placeholder="مثال: 17–21 نوفمبر 2025">
+      </div>
+      <div class="form-row">
+        <label>ملخص الأسبوع</label>
+        <textarea id="wr-summary" rows="4" placeholder="أبرز ما تم خلال الأسبوع…"></textarea>
+      </div>
+      <div class="form-row">
+        <label>الإجراءات والخطوات القادمة</label>
+        <textarea id="wr-actions" rows="3" placeholder="ما المخطط للأسبوع القادم…"></textarea>
+      </div>
+      <p id="weeklyError" class="error-msg" hidden></p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeModal('weeklyModal')">إلغاء</button>
+        <button class="btn btn-primary" onclick="saveWeekly()">💾 حفظ التقرير</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال إضافة تقرير برنامج -->
+  <div id="programModal" class="modal-backdrop" hidden>
+    <div class="modal">
+      <h2>📊 إضافة تقرير برنامج / مبادرة</h2>
+      <div class="form-row">
+        <label>اسم البرنامج / المبادرة</label>
+        <input type="text" id="pr-title" placeholder="مثال: برنامج القراءة، مبادرة منافسون…">
+      </div>
+      <div class="form-row">
+        <label>الفترة الزمنية</label>
+        <input type="text" id="pr-period" placeholder="مثال: الفصل الأول 2025">
+      </div>
+      <div class="form-row">
+        <label>ملخص التقرير</label>
+        <textarea id="pr-summary" rows="4" placeholder="نتائج البرنامج وأبرز المؤشرات…"></textarea>
+      </div>
+      <div class="form-row">
+        <label>التوصيات</label>
+        <textarea id="pr-recs" rows="3" placeholder="توصيات وخطوات تطوير البرنامج…"></textarea>
+      </div>
+      <p id="programError" class="error-msg" hidden></p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" onclick="closeModal('programModal')">إلغاء</button>
+        <button class="btn btn-primary" onclick="saveProgram()">💾 حفظ التقرير</button>
+      </div>
+    </div>
+  </div>
+
   <!-- مودال إضافة ملاحظة مشرف على خطة التحسين -->
   <div id="noteModal" class="modal-backdrop" hidden>
     <div class="modal">
@@ -1162,7 +1256,7 @@
       card.className = 'report-card';
       card.innerHTML = `
         <div class="actions">
-          <button class="btn-del" onclick="deleteItem('visits','${v.id}')">حذف</button>
+          <button class="btn-del" onclick="deleteVisit('${v.id}')">حذف</button>
         </div>
         <h4>${esc(v.type || 'زيارة')}</h4>
         <div class="date">📅 ${esc(v.date || '')}</div>
@@ -1322,16 +1416,147 @@
     }
     async function deleteItem(section, id) {
       if (!confirm('حذف هذا العنصر؟')) return;
-      alert('ستُضاف هذه الوظيفة قريباً');
+      try {
+        const endpointMap = {
+          notes: 'supervisory_records/' + currentSchool.id + '/improvement-notes',
+        };
+        const ep = endpointMap[section] || section;
+        await SESSION.apiCall(ep + '/' + id, { method: 'DELETE' });
+        loadTabContent('improvement');
+        showSaved();
+      } catch (e) { alert(e.message); }
     }
     async function deleteDomainReport(domain, id) {
       if (!confirm('حذف هذا التقرير؟')) return;
       alert('ستُضاف هذه الوظيفة قريباً');
     }
 
-    function openVisitForm()      { alert('نموذج الزيارة — سيُضاف قريباً'); }
-    function openWeeklyForm()     { alert('نموذج التقرير الأسبوعي — سيُضاف قريباً'); }
-    function openProgramForm()    { alert('نموذج تقرير البرنامج — سيُضاف قريباً'); }
+    /* ══════════════════════════════════════
+       الزيارات الإشرافية
+    ══════════════════════════════════════ */
+    function openVisitForm() {
+      if (!currentSchool) return;
+      document.getElementById('v-type').value = 'زيارة صفية';
+      document.getElementById('v-date').value = new Date().toISOString().split('T')[0];
+      document.getElementById('v-teacher').value = '';
+      document.getElementById('v-notes').value = '';
+      document.getElementById('v-actions').value = '';
+      document.getElementById('visitError').hidden = true;
+      document.getElementById('visitModal').hidden = false;
+    }
+
+    async function saveVisit() {
+      const errEl = document.getElementById('visitError');
+      errEl.hidden = true;
+      const notes = document.getElementById('v-notes').value.trim();
+      if (!notes) { errEl.textContent = 'الملاحظات لا يمكن أن تكون فارغة'; errEl.hidden = false; return; }
+      const body = {
+        type:    document.getElementById('v-type').value,
+        date:    document.getElementById('v-date').value,
+        teacher: document.getElementById('v-teacher').value.trim(),
+        notes,
+        actions: document.getElementById('v-actions').value.trim(),
+      };
+      try {
+        await SESSION.apiCall('supervisory_records/' + currentSchool.id + '/visits', { method: 'POST', body: JSON.stringify(body) });
+        closeModal('visitModal');
+        loadTabContent('visits');
+        showSaved();
+      } catch (e) { errEl.textContent = e.message; errEl.hidden = false; }
+    }
+
+    async function deleteVisit(id) {
+      if (!confirm('حذف هذه الزيارة؟')) return;
+      try {
+        await SESSION.apiCall('supervisory_records/' + currentSchool.id + '/visits/' + id, { method: 'DELETE' });
+        loadTabContent('visits');
+        showSaved();
+      } catch (e) { alert(e.message); }
+    }
+
+    /* ══════════════════════════════════════
+       التقارير الأسبوعية
+    ══════════════════════════════════════ */
+    function openWeeklyForm() {
+      if (!currentSchool) return;
+      document.getElementById('wr-title').value = '';
+      document.getElementById('wr-week').value = '';
+      document.getElementById('wr-summary').value = '';
+      document.getElementById('wr-actions').value = '';
+      document.getElementById('weeklyError').hidden = true;
+      document.getElementById('weeklyModal').hidden = false;
+    }
+
+    async function saveWeekly() {
+      const errEl = document.getElementById('weeklyError');
+      errEl.hidden = true;
+      const summary = document.getElementById('wr-summary').value.trim();
+      const title   = document.getElementById('wr-title').value.trim();
+      if (!title || !summary) { errEl.textContent = 'العنوان والملخص مطلوبان'; errEl.hidden = false; return; }
+      const body = {
+        title,
+        week_label: document.getElementById('wr-week').value.trim(),
+        summary,
+        actions: document.getElementById('wr-actions').value.trim(),
+      };
+      try {
+        await SESSION.apiCall('weekly-reports/' + currentSchool.id, { method: 'POST', body: JSON.stringify(body) });
+        closeModal('weeklyModal');
+        loadTabContent('weekly');
+        showSaved();
+      } catch (e) { errEl.textContent = e.message; errEl.hidden = false; }
+    }
+
+    async function deleteWeekly(id) {
+      if (!confirm('حذف هذا التقرير؟')) return;
+      try {
+        await SESSION.apiCall('weekly-reports/' + currentSchool.id + '/' + id, { method: 'DELETE' });
+        loadTabContent('weekly');
+        showSaved();
+      } catch (e) { alert(e.message); }
+    }
+
+    /* ══════════════════════════════════════
+       تقارير البرامج
+    ══════════════════════════════════════ */
+    function openProgramForm() {
+      if (!currentSchool) return;
+      document.getElementById('pr-title').value = '';
+      document.getElementById('pr-period').value = '';
+      document.getElementById('pr-summary').value = '';
+      document.getElementById('pr-recs').value = '';
+      document.getElementById('programError').hidden = true;
+      document.getElementById('programModal').hidden = false;
+    }
+
+    async function saveProgram() {
+      const errEl = document.getElementById('programError');
+      errEl.hidden = true;
+      const summary = document.getElementById('pr-summary').value.trim();
+      const title   = document.getElementById('pr-title').value.trim();
+      if (!title || !summary) { errEl.textContent = 'الاسم والملخص مطلوبان'; errEl.hidden = false; return; }
+      const body = {
+        title,
+        period:  document.getElementById('pr-period').value.trim(),
+        summary,
+        recommendations: document.getElementById('pr-recs').value.trim(),
+      };
+      try {
+        await SESSION.apiCall('program-reports/' + currentSchool.id, { method: 'POST', body: JSON.stringify(body) });
+        closeModal('programModal');
+        loadTabContent('programs');
+        showSaved();
+      } catch (e) { errEl.textContent = e.message; errEl.hidden = false; }
+    }
+
+    async function deleteProg(id) {
+      if (!confirm('حذف هذا التقرير؟')) return;
+      try {
+        await SESSION.apiCall('program-reports/' + currentSchool.id + '/' + id, { method: 'DELETE' });
+        loadTabContent('programs');
+        showSaved();
+      } catch (e) { alert(e.message); }
+    }
     function openImprovementForm() {
       if (!currentSchool) return;
       document.getElementById('note-plan').value = '';
