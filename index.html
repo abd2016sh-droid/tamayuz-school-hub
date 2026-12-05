@@ -1013,6 +1013,8 @@
       SESSION = window.__TAMAYUZ_SESSION__;
       document.getElementById('app').classList.add('active');
       document.getElementById('app').style.display = 'flex';
+      
+      if (SESSION.role === 'admin') loadSchools();
     });
 
     // ═══════════════════════════════════════════════════════
